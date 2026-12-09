@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: "Privacy Receipts: per-person, cumulative and verifiable differential privacy for federated learning clients"
+type: software
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/HISTLab-hevs/twin-privacy-receipts"
+keywords:
+  - differential privacy
+  - federated learning
+  - privacy accounting
+  - Flower
+  - digital health twins
+authors:
+  - name: "HISTLab, HES-SO Valais-Wallis"
+references:
+  - type: conference-paper
+    title: "FedGP: Genetic Programming for Evolutionary Aggregation in Federated Learning with Non-IID Data"
+    authors:
+      - family-names: Pacioni
+      - family-names: "Fernández de Vega"
+      - family-names: Calvaresi
+    collection-title: "Applications of Evolutionary Computation (EvoApplications 2025)"
+    doi: 10.1007/978-3-031-90062-4_26
+    year: 2025
+    notes: The FedGP aggregation method used by "--strategy fedgp".

@@ -1,0 +1,24 @@
+version = 1
+SPDX-PackageName = "twin-privacy-receipts"
+SPDX-PackageDownloadLocation = "https://github.com/HISTLab-hevs/twin-privacy-receipts"
+
+# Everything is MIT unless stated otherwise; per-file SPDX headers add to this.
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 HISTLab-hevs"
+SPDX-License-Identifier = "MIT"
+
+# Tables derived from synthetic Synthea v4.0.0 records (no real people); see data/README.md.
+[[annotations]]
+path = "data/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 HISTLab-hevs"
+SPDX-License-Identifier = "CC0-1.0"
+
+# Benchmark results produced by this code (make bench, make contexts, make audit-sizes, make pilot, make central).
+[[annotations]]
+path = "results/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 HISTLab-hevs"
+SPDX-License-Identifier = "CC0-1.0"

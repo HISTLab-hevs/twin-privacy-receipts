@@ -1,0 +1,32 @@
+{
+ "what": "the demo's MLP trained centrally on pooled visits, no noise, early stopping on the public validation cohort (patience 10), SGD lr 0.1, batch 64, 5 seeds",
+ "dirichlet_alpha": 0.5,
+ "results": {
+  "the 256 demo people": {
+   "people": 256,
+   "visits": 8066,
+   "auroc_mean": 0.7239,
+   "auroc_sd": 0.015,
+   "per_seed": [
+    0.6982,
+    0.7377,
+    0.7279,
+    0.7259,
+    0.7295
+   ]
+  },
+  "all participants": {
+   "people": 933,
+   "visits": 31420,
+   "auroc_mean": 0.7404,
+   "auroc_sd": 0.0077,
+   "per_seed": [
+    0.7417,
+    0.7299,
+    0.7439,
+    0.7366,
+    0.7501
+   ]
+  }
+ }
+}

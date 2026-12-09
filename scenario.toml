@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# The people in the demo. "twin-privacy-receipts demo" reads this file and sets up each device
+# as the person would: their cap, their delta, and (scripted) when they withdraw.
+# None of this is sent to the coordinator.
+
+participants = 256         # one device per synthetic person (at most 646 with the bundled cohort)
+default_cap = 8.0          # lifetime epsilon cap for everyone without their own
+delta = 1e-5
+
+[data]
+dirichlet_alpha = 0.5      # how non-IID the people are: each client's share of positive visits is drawn
+                           # from a Dirichlet with this concentration (Hsu et al., 2019); smaller is more
+                           # different. One person per client either way: no data move between people.
+
+[caps]
+p03 = 5.0                  # p03 chose a lower cap: their device stops sending once it is reached
+
+[withdrawals]
+p05 = 4                    # p05 withdraws consent before round 4
+
+[audit]
+canaries = 128             # canary people planted by an auditor: each hides one random yes/no secret
+                           # in its updates, and the attacks after the run try to guess it

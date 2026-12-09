@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+.cache/
+.venv/
+.flwr/
+runs/
+state/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store

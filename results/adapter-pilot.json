@@ -1,0 +1,1268 @@
+{
+ "what": "Pilot: the receipts, the independent checker, the attack on real records and the device's removal test on a small adapter of a language model, trained on TwinLLM's synthetic training conversations, one synthetic person per device",
+ "command": "make pilot-data && make pilot",
+ "conditions": {
+  "gpu": "NVIDIA RTX A4000",
+  "python": "3.12.14",
+  "torch": "2.15.0+cu132",
+  "transformers": "5.25.1",
+  "date": "2026-12-02",
+  "machine": "Linux workstation, Intel Xeon W-2223, 30 GB RAM, one 16 GB GPU"
+ },
+ "data": {
+  "source": "https://github.com/Opening-Science/twin-llm at 043032c5cf75095b17e70673bf19df4d8c1b336c, unmodified (pilot/make_conversations.sh, pilot/PROVENANCE.md)",
+  "cohort": "synthea-v4-seed4242 with --population 800: 922 synthetic people, 8,221 conversations",
+  "sha256": {
+   "synthea-v4-seed4242.jsonl": "5233e16f99082326fc4453255cdff00ff6b0f7f9babf50a21a36331946f9f10f",
+   "synthea-v4-seed4242.meta.jsonl": "6c2dd23da79fae71245dc5ac86cc16505715bfe28fc70d4d75e7c26906535613"
+  }
+ },
+ "settings": {
+  "model": "Qwen/Qwen3-0.6B",
+  "targets": [
+   "q_proj",
+   "v_proj"
+  ],
+  "people": 256,
+  "conversations": 2276,
+  "held_out_people": 128,
+  "held_out_conversations": 1153,
+  "shared_prompt_tokens": 10705,
+  "rounds": 6,
+  "noise-multiplier": 3.0,
+  "clip-norm": 0.5,
+  "local-steps": 1,
+  "local-lr": 100.0,
+  "per-round": 2,
+  "seed": 2026
+ },
+ "sizes": {
+  "224": {
+   "rank": 2,
+   "numbers_per_update": 224,
+   "before_training": {
+    "loss": 1.6152776925334285,
+    "token_accuracy": 0.7512908495494336,
+    "first_action": 0.16392020815264527
+   },
+   "units": {
+    "conversations": 70,
+    "damping": 0.01,
+    "largest_over_smallest_unit": 46.91206162809781
+   },
+   "noise_tolerance": {
+    "plain": {
+     "0.1": 1.6341532642642658,
+     "0.3": 1.7077700023849804,
+     "1.0": 5.170088235288858
+    },
+    "rescaled": {
+     "0.1": 1.6159985164801278,
+     "0.3": 1.622379057109356,
+     "1.0": 1.6505405381321907
+    }
+   },
+   "stated_power": 0.43329028716273144,
+   "rehearsal": {
+    "with_noise": [
+     {
+      "server_lr": 0.0,
+      "rounds": 0,
+      "loss": 1.5771560960759718,
+      "token_accuracy": 0.7544521265451498,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "server_lr": 0.015625,
+      "rounds": 1,
+      "loss": 1.578584388519327
+     },
+     {
+      "server_lr": 0.03125,
+      "rounds": 1,
+      "loss": 1.5787893900026877
+     },
+     {
+      "server_lr": 0.0625,
+      "rounds": 1,
+      "loss": 1.577298203483224
+     },
+     {
+      "server_lr": 0.125,
+      "rounds": 1,
+      "loss": 1.577074761192004
+     },
+     {
+      "server_lr": 0.25,
+      "rounds": 1,
+      "loss": 1.5753089760740597
+     },
+     {
+      "server_lr": 0.5,
+      "rounds": 1,
+      "loss": 1.5707359959681828
+     },
+     {
+      "server_lr": 1.0,
+      "rounds": 1,
+      "loss": 1.5669646052022774
+     },
+     {
+      "server_lr": 2.0,
+      "rounds": 1,
+      "loss": 1.5597415883094072
+     },
+     {
+      "server_lr": 4.0,
+      "rounds": 1,
+      "loss": 1.5455231200903654
+     },
+     {
+      "server_lr": 8.0,
+      "rounds": 1,
+      "loss": 1.572371286029617
+     },
+     {
+      "server_lr": 16.0,
+      "rounds": 1,
+      "loss": 1.655878593524297
+     },
+     {
+      "server_lr": 32.0,
+      "rounds": 1,
+      "loss": 6.0208887706200285
+     },
+     {
+      "server_lr": 64.0,
+      "rounds": 1,
+      "loss": 13.774196714162827
+     },
+     {
+      "server_lr": 1.0,
+      "rounds": 6,
+      "loss": 1.538774769132336
+     },
+     {
+      "server_lr": 2.0,
+      "rounds": 6,
+      "loss": 1.4812678943077724
+     },
+     {
+      "server_lr": 4.0,
+      "rounds": 6,
+      "loss": 1.4587271269410849
+     }
+    ],
+    "without_noise": [
+     {
+      "server_lr": 0.0,
+      "rounds": 0,
+      "loss": 1.5771560960759718,
+      "token_accuracy": 0.7544521265451498,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "server_lr": 0.015625,
+      "rounds": 1,
+      "loss": 1.5804190294196208
+     },
+     {
+      "server_lr": 0.03125,
+      "rounds": 1,
+      "loss": 1.577993464966615
+     },
+     {
+      "server_lr": 0.0625,
+      "rounds": 1,
+      "loss": 1.5767186861485243
+     },
+     {
+      "server_lr": 0.125,
+      "rounds": 1,
+      "loss": 1.5799515551577012
+     },
+     {
+      "server_lr": 0.25,
+      "rounds": 1,
+      "loss": 1.57844176205496
+     },
+     {
+      "server_lr": 0.5,
+      "rounds": 1,
+      "loss": 1.5736844756950934
+     },
+     {
+      "server_lr": 1.0,
+      "rounds": 1,
+      "loss": 1.5701772974183161
+     },
+     {
+      "server_lr": 2.0,
+      "rounds": 1,
+      "loss": 1.5566743699212868
+     },
+     {
+      "server_lr": 4.0,
+      "rounds": 1,
+      "loss": 1.5350590894619625
+     },
+     {
+      "server_lr": 8.0,
+      "rounds": 1,
+      "loss": 1.5033961838732164
+     },
+     {
+      "server_lr": 16.0,
+      "rounds": 1,
+      "loss": 1.4547066191832225
+     },
+     {
+      "server_lr": 32.0,
+      "rounds": 1,
+      "loss": 1.4196617746104796
+     },
+     {
+      "server_lr": 64.0,
+      "rounds": 1,
+      "loss": 1.7317960237463315
+     },
+     {
+      "server_lr": 8.0,
+      "rounds": 6,
+      "loss": 1.3323110826313496
+     },
+     {
+      "server_lr": 16.0,
+      "rounds": 6,
+      "loss": 1.3223860400418441
+     },
+     {
+      "server_lr": 32.0,
+      "rounds": 6,
+      "loss": 1.502804492910703
+     }
+    ]
+   },
+   "with_noise": {
+    "server_lr": 4.0,
+    "test": {
+     "loss": 1.4894947350697216,
+     "token_accuracy": 0.7457007450947717,
+     "first_action": 0.16392020815264527
+    },
+    "public_per_round": [
+     {
+      "loss": 1.559470197185874,
+      "token_accuracy": 0.7533746370955673,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.5145978045960267,
+      "token_accuracy": 0.7565771751818263,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.497336333617568,
+      "token_accuracy": 0.7552303133698482,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.4789713590095441,
+      "token_accuracy": 0.7512795187213792,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.4434938468039036,
+      "token_accuracy": 0.7487653766723534,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.4487908588101466,
+      "token_accuracy": 0.748885097722307,
+      "first_action": 0.14583333333333334
+     }
+    ],
+    "updates_at_the_clipping_norm": 1.0,
+    "own_record": {
+     "people": 256,
+     "right": 160,
+     "share_right": 0.625,
+     "interval": [
+      0.5642579182746028,
+      0.6820459837949657
+     ],
+     "epsilon_shown": 1.4432930708446268,
+     "receipts": {
+      "mu": 1.632993161855452,
+      "epsilon": 7.80888272621333,
+      "share_right_at_most": 0.7928919108787373
+     },
+     "mu_between_the_two_records": {
+      "median": 0.8419590671903119,
+      "p05": 0.7456974310499396,
+      "p95": 0.9356718691827776
+     },
+     "share_right_expected": 0.6623734368685467
+    }
+   },
+   "without_noise": {
+    "server_lr": 16.0,
+    "test": {
+     "loss": 1.3477690040496568,
+     "token_accuracy": 0.7503288668045256,
+     "first_action": 0.16392020815264527
+    },
+    "public_per_round": [
+     {
+      "loss": 1.456934740146001,
+      "token_accuracy": 0.7584029211936189,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.4088886833439271,
+      "token_accuracy": 0.7554996857322439,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.3551689597467582,
+      "token_accuracy": 0.7603184579928766,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.3252267185598612,
+      "token_accuracy": 0.7552901738948251,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.3148464895784855,
+      "token_accuracy": 0.7515788213462632,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.3149450030177832,
+      "token_accuracy": 0.7547813594325222,
+      "first_action": 0.14583333333333334
+     }
+    ],
+    "updates_at_the_clipping_norm": 1.0,
+    "own_record": {
+     "people": 256,
+     "right": 256,
+     "share_right": 1.0,
+     "interval": [
+      0.9852156082782743,
+      1.0
+     ],
+     "epsilon_shown": 29.660022198963574,
+     "receipts": {
+      "mu": 1.632993161855452,
+      "epsilon": 7.80888272621333,
+      "share_right_at_most": 0.7928919108787373
+     }
+    }
+   },
+   "removal": {
+    "false_alarms": 0.01,
+    "numbers_per_update": 224,
+    "withdrawn": {
+     "p05": {
+      "before": {
+       "uploads": 3,
+       "z": -0.23865295327346814,
+       "p": 0.5943126497528263,
+       "found": false,
+       "z_later": -0.11822912143292404,
+       "p_later": 0.9058861162053047
+      },
+      "after": {
+       "uploads": 3,
+       "z": -1.856350274684433,
+       "p": 0.9682981762679018,
+       "found": false,
+       "z_later": -0.06708482556951534,
+       "p_later": 0.9465141741212311
+      },
+      "stated_power": 0.2118067663344671
+     }
+    },
+    "loss": {
+     "before": 1.4487908588101466,
+     "after": 1.4476987781624
+    },
+    "every_device": {
+     "devices": 256,
+     "people_in_the_average": 256,
+     "stated_power": 0.431279532148502,
+     "held": {
+      "mean_z": 2.2543389850587743,
+      "found": 0.4921875
+     },
+     "removed": {
+      "mean_z": 0.05095891698914305,
+      "found": 0.01171875
+     },
+     "removed_later_rounds": {
+      "mean_z": -0.1493477132330563,
+      "found": 0.01953125
+     }
+    },
+    "ok": true
+   },
+   "verification": [
+    {
+     "ok": true,
+     "check": "the run completed all 6 rounds"
+    },
+    {
+     "ok": true,
+     "check": "256/256 ledger hash chains intact"
+    },
+    {
+     "ok": true,
+     "check": "every anchor the coordinator kept is still in the device's ledger"
+    },
+    {
+     "ok": true,
+     "check": "every update the coordinator received matches a release the device recorded first"
+    },
+    {
+     "ok": true,
+     "check": "every receipt states where the noise was added and what the guarantee relies on"
+    },
+    {
+     "ok": true,
+     "check": "epsilon recomputed from each receipt's noise and clipping never exceeds any cap and matches every ledger"
+    },
+    {
+     "ok": true,
+     "check": "coordinator received 0 updates from p03 after their cap (rounds 3-6)"
+    },
+    {
+     "ok": true,
+     "check": "coordinator received 0 updates from p05 after withdrawing consent (rounds 4-6)"
+    }
+   ],
+   "checks_passed": true,
+   "seconds": 6646.665424108505,
+   "run": "20261203-003040-adapter-n256-d224"
+  },
+  "2016": {
+   "rank": 6,
+   "numbers_per_update": 2016,
+   "before_training": {
+    "loss": 1.6152776925334285,
+    "token_accuracy": 0.7512908495494336,
+    "first_action": 0.16392020815264527
+   },
+   "units": {
+    "conversations": 70,
+    "damping": 0.01,
+    "largest_over_smallest_unit": 78.79114294966321
+   },
+   "noise_tolerance": {
+    "plain": {
+     "0.1": 1.6450471952557564,
+     "0.3": 1.7533602366844812,
+     "1.0": 12.895600289106369
+    },
+    "rescaled": {
+     "0.1": 1.6212927649418514,
+     "0.3": 1.618337525675694,
+     "1.0": 2.5862680934369564
+    }
+   },
+   "stated_power": 0.9999965948065019,
+   "rehearsal": {
+    "with_noise": [
+     {
+      "server_lr": 0.0,
+      "rounds": 0,
+      "loss": 1.5771560960759718,
+      "token_accuracy": 0.7544521265451498,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "server_lr": 0.015625,
+      "rounds": 1,
+      "loss": 1.5793099875251453
+     },
+     {
+      "server_lr": 0.03125,
+      "rounds": 1,
+      "loss": 1.5788474008440971
+     },
+     {
+      "server_lr": 0.0625,
+      "rounds": 1,
+      "loss": 1.5763157314310472
+     },
+     {
+      "server_lr": 0.125,
+      "rounds": 1,
+      "loss": 1.5749159070352714
+     },
+     {
+      "server_lr": 0.25,
+      "rounds": 1,
+      "loss": 1.5722879252086084
+     },
+     {
+      "server_lr": 0.5,
+      "rounds": 1,
+      "loss": 1.5693991656104724
+     },
+     {
+      "server_lr": 1.0,
+      "rounds": 1,
+      "loss": 1.5608878154307604
+     },
+     {
+      "server_lr": 2.0,
+      "rounds": 1,
+      "loss": 1.5506731284161408
+     },
+     {
+      "server_lr": 4.0,
+      "rounds": 1,
+      "loss": 1.5519865813354652
+     },
+     {
+      "server_lr": 8.0,
+      "rounds": 1,
+      "loss": 1.6704292645057042
+     },
+     {
+      "server_lr": 16.0,
+      "rounds": 1,
+      "loss": 6.362087994813919
+     },
+     {
+      "server_lr": 32.0,
+      "rounds": 1,
+      "loss": 19.311388234297436
+     },
+     {
+      "server_lr": 64.0,
+      "rounds": 1,
+      "loss": 19.807236472765606
+     },
+     {
+      "server_lr": 0.5,
+      "rounds": 6,
+      "loss": 1.5422745421528816
+     },
+     {
+      "server_lr": 1.0,
+      "rounds": 6,
+      "loss": 1.4892034251242876
+     },
+     {
+      "server_lr": 2.0,
+      "rounds": 6,
+      "loss": 1.5003850950549047
+     }
+    ],
+    "without_noise": [
+     {
+      "server_lr": 0.0,
+      "rounds": 0,
+      "loss": 1.5771560960759718,
+      "token_accuracy": 0.7544521265451498,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "server_lr": 0.015625,
+      "rounds": 1,
+      "loss": 1.5801544574399788
+     },
+     {
+      "server_lr": 0.03125,
+      "rounds": 1,
+      "loss": 1.5811144821345806
+     },
+     {
+      "server_lr": 0.0625,
+      "rounds": 1,
+      "loss": 1.577449107542634
+     },
+     {
+      "server_lr": 0.125,
+      "rounds": 1,
+      "loss": 1.5750029801080625
+     },
+     {
+      "server_lr": 0.25,
+      "rounds": 1,
+      "loss": 1.5783288398136694
+     },
+     {
+      "server_lr": 0.5,
+      "rounds": 1,
+      "loss": 1.571958343187968
+     },
+     {
+      "server_lr": 1.0,
+      "rounds": 1,
+      "loss": 1.5591573622077703
+     },
+     {
+      "server_lr": 2.0,
+      "rounds": 1,
+      "loss": 1.5416855563720067
+     },
+     {
+      "server_lr": 4.0,
+      "rounds": 1,
+      "loss": 1.5080448457350333
+     },
+     {
+      "server_lr": 8.0,
+      "rounds": 1,
+      "loss": 1.4551737053940694
+     },
+     {
+      "server_lr": 16.0,
+      "rounds": 1,
+      "loss": 1.3763283342123032
+     },
+     {
+      "server_lr": 32.0,
+      "rounds": 1,
+      "loss": 1.3127997008462746
+     },
+     {
+      "server_lr": 64.0,
+      "rounds": 1,
+      "loss": 1.5215861468265455
+     },
+     {
+      "server_lr": 8.0,
+      "rounds": 6,
+      "loss": 1.1682277737806241
+     },
+     {
+      "server_lr": 16.0,
+      "rounds": 6,
+      "loss": 1.0560412195821602
+     },
+     {
+      "server_lr": 32.0,
+      "rounds": 6,
+      "loss": 1.118209406112631
+     }
+    ]
+   },
+   "with_noise": {
+    "server_lr": 1.0,
+    "test": {
+     "loss": 1.555556428298057,
+     "token_accuracy": 0.7583580141242295,
+     "first_action": 0.16392020815264527
+    },
+    "public_per_round": [
+     {
+      "loss": 1.564492378383875,
+      "token_accuracy": 0.754392266020173,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.5532201621681452,
+      "token_accuracy": 0.7560085001945467,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.5340245279173057,
+      "token_accuracy": 0.7582832001436652,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.5207992425809305,
+      "token_accuracy": 0.760049085630481,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.5100683824469645,
+      "token_accuracy": 0.7595702014306666,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.507822908461094,
+      "token_accuracy": 0.7627727395169256,
+      "first_action": 0.14583333333333334
+     }
+    ],
+    "updates_at_the_clipping_norm": 1.0,
+    "own_record": {
+     "people": 256,
+     "right": 171,
+     "share_right": 0.66796875,
+     "interval": [
+      0.6081692468079775,
+      0.7228016215980052
+     ],
+     "epsilon_shown": 2.447412759742998,
+     "receipts": {
+      "mu": 1.632993161855452,
+      "epsilon": 7.80888272621333,
+      "share_right_at_most": 0.7928919108787373
+     },
+     "mu_between_the_two_records": {
+      "median": 0.8627173220765425,
+      "p05": 0.7643160113655421,
+      "p95": 0.9384210232629188
+     },
+     "share_right_expected": 0.6653927839470936
+    }
+   },
+   "without_noise": {
+    "server_lr": 16.0,
+    "test": {
+     "loss": 1.0918889197182469,
+     "token_accuracy": 0.7856672145676001,
+     "first_action": 0.16392020815264527
+    },
+    "public_per_round": [
+     {
+      "loss": 1.3803110371033351,
+      "token_accuracy": 0.7662745802280686,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.281332749252518,
+      "token_accuracy": 0.7735476340127503,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.2119778208434582,
+      "token_accuracy": 0.774265960312472,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.1500531826168299,
+      "token_accuracy": 0.7781269641734758,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.0903726095954578,
+      "token_accuracy": 0.7867169495076471,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.0545690022408962,
+      "token_accuracy": 0.789530394181557,
+      "first_action": 0.14583333333333334
+     }
+    ],
+    "updates_at_the_clipping_norm": 1.0,
+    "own_record": {
+     "people": 256,
+     "right": 256,
+     "share_right": 1.0,
+     "interval": [
+      0.9852156082782743,
+      1.0
+     ],
+     "epsilon_shown": 29.660022198963574,
+     "receipts": {
+      "mu": 1.632993161855452,
+      "epsilon": 7.80888272621333,
+      "share_right_at_most": 0.7928919108787373
+     }
+    }
+   },
+   "removal": {
+    "false_alarms": 0.01,
+    "numbers_per_update": 2016,
+    "withdrawn": {
+     "p05": {
+      "before": {
+       "uploads": 3,
+       "z": 4.9734633541745525,
+       "p": 3.288360542289534e-07,
+       "found": true,
+       "z_later": 0.9867971606002093,
+       "p_later": 0.32374208698399964
+      },
+      "after": {
+       "uploads": 3,
+       "z": 0.12262146016149983,
+       "p": 0.45120342996831553,
+       "found": false,
+       "z_later": 0.9584087591241248,
+       "p_later": 0.33785668011880055
+      },
+      "stated_power": 0.9937951822958735
+     }
+    },
+    "loss": {
+     "before": 1.507822908461094,
+     "after": 1.507915045445164
+    },
+    "every_device": {
+     "devices": 256,
+     "people_in_the_average": 256,
+     "stated_power": 0.9997645657542247,
+     "held": {
+      "mean_z": 6.937215772074309,
+      "found": 1.0
+     },
+     "removed": {
+      "mean_z": 0.18115445734315078,
+      "found": 0.03125
+     },
+     "removed_later_rounds": {
+      "mean_z": 0.07062408114465876,
+      "found": 0.0078125
+     }
+    },
+    "ok": true
+   },
+   "verification": [
+    {
+     "ok": true,
+     "check": "the run completed all 6 rounds"
+    },
+    {
+     "ok": true,
+     "check": "256/256 ledger hash chains intact"
+    },
+    {
+     "ok": true,
+     "check": "every anchor the coordinator kept is still in the device's ledger"
+    },
+    {
+     "ok": true,
+     "check": "every update the coordinator received matches a release the device recorded first"
+    },
+    {
+     "ok": true,
+     "check": "every receipt states where the noise was added and what the guarantee relies on"
+    },
+    {
+     "ok": true,
+     "check": "epsilon recomputed from each receipt's noise and clipping never exceeds any cap and matches every ledger"
+    },
+    {
+     "ok": true,
+     "check": "coordinator received 0 updates from p03 after their cap (rounds 3-6)"
+    },
+    {
+     "ok": true,
+     "check": "coordinator received 0 updates from p05 after withdrawing consent (rounds 4-6)"
+    }
+   ],
+   "checks_passed": true,
+   "seconds": 6645.094643831253,
+   "run": "20261202-223951-adapter-n256-d2016"
+  },
+  "8064": {
+   "rank": 12,
+   "numbers_per_update": 8064,
+   "before_training": {
+    "loss": 1.6152776925334285,
+    "token_accuracy": 0.7512908495494336,
+    "first_action": 0.16392020815264527
+   },
+   "units": {
+    "conversations": 70,
+    "damping": 0.01,
+    "largest_over_smallest_unit": 105.431882175992
+   },
+   "noise_tolerance": {
+    "plain": {
+     "0.1": 1.620247027526299,
+     "0.3": 2.8579389912386732,
+     "1.0": 12.019745916128159
+    },
+    "rescaled": {
+     "0.1": 1.6046289578080177,
+     "0.3": 1.6250743580361209,
+     "1.0": 13.478421320517858
+    }
+   },
+   "stated_power": 1.0,
+   "rehearsal": {
+    "with_noise": [
+     {
+      "server_lr": 0.0,
+      "rounds": 0,
+      "loss": 1.5771560960759718,
+      "token_accuracy": 0.7544521265451498,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "server_lr": 0.015625,
+      "rounds": 1,
+      "loss": 1.5775175336748362
+     },
+     {
+      "server_lr": 0.03125,
+      "rounds": 1,
+      "loss": 1.5751881810526054
+     },
+     {
+      "server_lr": 0.0625,
+      "rounds": 1,
+      "loss": 1.5741706024855375
+     },
+     {
+      "server_lr": 0.125,
+      "rounds": 1,
+      "loss": 1.5743445785095294
+     },
+     {
+      "server_lr": 0.25,
+      "rounds": 1,
+      "loss": 1.5681683470805485
+     },
+     {
+      "server_lr": 0.5,
+      "rounds": 1,
+      "loss": 1.5573165075232585
+     },
+     {
+      "server_lr": 1.0,
+      "rounds": 1,
+      "loss": 1.5455019703755777
+     },
+     {
+      "server_lr": 2.0,
+      "rounds": 1,
+      "loss": 1.5280777147660654
+     },
+     {
+      "server_lr": 4.0,
+      "rounds": 1,
+      "loss": 1.643128152936697
+     },
+     {
+      "server_lr": 8.0,
+      "rounds": 1,
+      "loss": 12.673465967178345
+     },
+     {
+      "server_lr": 16.0,
+      "rounds": 1,
+      "loss": 14.169885565837225
+     },
+     {
+      "server_lr": 32.0,
+      "rounds": 1,
+      "loss": 16.70629330476125
+     },
+     {
+      "server_lr": 64.0,
+      "rounds": 1,
+      "loss": 18.79878544807434
+     },
+     {
+      "server_lr": 0.5,
+      "rounds": 6,
+      "loss": 1.4954711155345042
+     },
+     {
+      "server_lr": 1.0,
+      "rounds": 6,
+      "loss": 1.5081848756720622
+     },
+     {
+      "server_lr": 2.0,
+      "rounds": 6,
+      "loss": 1.6333263007303078
+     }
+    ],
+    "without_noise": [
+     {
+      "server_lr": 0.0,
+      "rounds": 0,
+      "loss": 1.5771560960759718,
+      "token_accuracy": 0.7544521265451498,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "server_lr": 0.015625,
+      "rounds": 1,
+      "loss": 1.5787431529412668
+     },
+     {
+      "server_lr": 0.03125,
+      "rounds": 1,
+      "loss": 1.5797531629602115
+     },
+     {
+      "server_lr": 0.0625,
+      "rounds": 1,
+      "loss": 1.5793734844774008
+     },
+     {
+      "server_lr": 0.125,
+      "rounds": 1,
+      "loss": 1.576184303810199
+     },
+     {
+      "server_lr": 0.25,
+      "rounds": 1,
+      "loss": 1.5761601676543553
+     },
+     {
+      "server_lr": 0.5,
+      "rounds": 1,
+      "loss": 1.5693216094126303
+     },
+     {
+      "server_lr": 1.0,
+      "rounds": 1,
+      "loss": 1.5506790944685538
+     },
+     {
+      "server_lr": 2.0,
+      "rounds": 1,
+      "loss": 1.5232369129856427
+     },
+     {
+      "server_lr": 4.0,
+      "rounds": 1,
+      "loss": 1.4742302497227986
+     },
+     {
+      "server_lr": 8.0,
+      "rounds": 1,
+      "loss": 1.3937937213728826
+     },
+     {
+      "server_lr": 16.0,
+      "rounds": 1,
+      "loss": 1.2869892263164122
+     },
+     {
+      "server_lr": 32.0,
+      "rounds": 1,
+      "loss": 1.2187259886413813
+     },
+     {
+      "server_lr": 64.0,
+      "rounds": 1,
+      "loss": 1.5514830996592839
+     },
+     {
+      "server_lr": 8.0,
+      "rounds": 6,
+      "loss": 1.0331980704019468
+     },
+     {
+      "server_lr": 16.0,
+      "rounds": 6,
+      "loss": 0.9316382575780153
+     },
+     {
+      "server_lr": 32.0,
+      "rounds": 6,
+      "loss": 2.099846500903368
+     }
+    ]
+   },
+   "with_noise": {
+    "server_lr": 0.5,
+    "test": {
+     "loss": 1.529704107890828,
+     "token_accuracy": 0.7536617204089311,
+     "first_action": 0.16392020815264527
+    },
+    "public_per_round": [
+     {
+      "loss": 1.5503209891418617,
+      "token_accuracy": 0.7554697554697555,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.5373873449862003,
+      "token_accuracy": 0.7541528239202658,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.5237170401960611,
+      "token_accuracy": 0.7528059621082877,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.5113399333010118,
+      "token_accuracy": 0.7534045673580557,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.5022678052385647,
+      "token_accuracy": 0.7568166172817336,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.4863497925301392,
+      "token_accuracy": 0.7576546646314088,
+      "first_action": 0.14583333333333334
+     }
+    ],
+    "updates_at_the_clipping_norm": 1.0,
+    "own_record": {
+     "people": 256,
+     "right": 176,
+     "share_right": 0.6875,
+     "interval": [
+      0.6283008182604637,
+      0.7411550348438891
+     ],
+     "epsilon_shown": 2.9414635598780032,
+     "receipts": {
+      "mu": 1.632993161855452,
+      "epsilon": 7.80888272621333,
+      "share_right_at_most": 0.7928919108787373
+     },
+     "mu_between_the_two_records": {
+      "median": 0.8579983155251609,
+      "p05": 0.7613142353452478,
+      "p95": 0.9318441170628543
+     },
+     "share_right_expected": 0.6648578479072165
+    }
+   },
+   "without_noise": {
+    "server_lr": 16.0,
+    "test": {
+     "loss": 0.9375914268305482,
+     "token_accuracy": 0.8160012321458779,
+     "first_action": 0.16392020815264527
+    },
+    "public_per_round": [
+     {
+      "loss": 1.2829434884091218,
+      "token_accuracy": 0.7691179551644668,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.1708046421408653,
+      "token_accuracy": 0.784921133758343,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.1082450424631436,
+      "token_accuracy": 0.7900691389063482,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 1.0452367241183917,
+      "token_accuracy": 0.7962647032414474,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 0.9578202764193217,
+      "token_accuracy": 0.810900601598276,
+      "first_action": 0.14583333333333334
+     },
+     {
+      "loss": 0.9034873594840368,
+      "token_accuracy": 0.8205381461195415,
+      "first_action": 0.14583333333333334
+     }
+    ],
+    "updates_at_the_clipping_norm": 1.0,
+    "own_record": {
+     "people": 256,
+     "right": 256,
+     "share_right": 1.0,
+     "interval": [
+      0.9852156082782743,
+      1.0
+     ],
+     "epsilon_shown": 29.660022198963574,
+     "receipts": {
+      "mu": 1.632993161855452,
+      "epsilon": 7.80888272621333,
+      "share_right_at_most": 0.7928919108787373
+     }
+    }
+   },
+   "removal": {
+    "false_alarms": 0.01,
+    "numbers_per_update": 8064,
+    "withdrawn": {
+     "p05": {
+      "before": {
+       "uploads": 3,
+       "z": 9.824398309577582,
+       "p": 4.42001687614929e-23,
+       "found": true,
+       "z_later": 1.0287094699293449,
+       "p_later": 0.3036162185629092
+      },
+      "after": {
+       "uploads": 3,
+       "z": 0.32145997648029234,
+       "p": 0.3739309190660467,
+       "found": false,
+       "z_later": 1.044722664519956,
+       "p_later": 0.296151166624676
+      },
+      "stated_power": 0.9999999999999195
+     }
+    },
+    "loss": {
+     "before": 1.4863497925301392,
+     "after": 1.4863741137087345
+    },
+    "every_device": {
+     "devices": 256,
+     "people_in_the_average": 256,
+     "stated_power": 0.9999999999573898,
+     "held": {
+      "mean_z": 13.831551965001042,
+      "found": 1.0
+     },
+     "removed": {
+      "mean_z": 0.20320738914359182,
+      "found": 0.02734375
+     },
+     "removed_later_rounds": {
+      "mean_z": -0.028859345563734838,
+      "found": 0.0
+     }
+    },
+    "ok": true
+   },
+   "verification": [
+    {
+     "ok": true,
+     "check": "the run completed all 6 rounds"
+    },
+    {
+     "ok": true,
+     "check": "256/256 ledger hash chains intact"
+    },
+    {
+     "ok": true,
+     "check": "every anchor the coordinator kept is still in the device's ledger"
+    },
+    {
+     "ok": true,
+     "check": "every update the coordinator received matches a release the device recorded first"
+    },
+    {
+     "ok": true,
+     "check": "every receipt states where the noise was added and what the guarantee relies on"
+    },
+    {
+     "ok": true,
+     "check": "epsilon recomputed from each receipt's noise and clipping never exceeds any cap and matches every ledger"
+    },
+    {
+     "ok": true,
+     "check": "coordinator received 0 updates from p03 after their cap (rounds 3-6)"
+    },
+    {
+     "ok": true,
+     "check": "coordinator received 0 updates from p05 after withdrawing consent (rounds 4-6)"
+    }
+   ],
+   "checks_passed": true,
+   "seconds": 6660.307435274124,
+   "run": "20261203-023823-adapter-n256-d8064"
+  }
+ }
+}

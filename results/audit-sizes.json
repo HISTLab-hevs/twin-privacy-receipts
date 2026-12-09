@@ -1,0 +1,2396 @@
+{
+ "what": "256 people and 128 canaries, FedAvg, 5 runs at each of three model sizes (16, 256 and 1024 hidden units: 130, 2,050 and 8,194 numbers per update); attacks on the canaries and on the real people's records, and every device's own test of the published models, pooled over runs",
+ "command": "make audit-sizes",
+ "conditions": {
+  "date": "2026-12-02",
+  "machine": "Linux workstation, Intel Xeon W-2223 (8 CPU threads), 30 GB RAM, no GPU used",
+  "software": {
+   "python": "3.12.14",
+   "flwr": "1.43.0",
+   "torch": "2.14.1+cpu"
+  },
+  "model": "MLP, 5 features -> hidden units (ReLU) -> 2 logits",
+  "fixed": "6 rounds, clip norm 0.5, delta 1e-5, seed 2026, one person per client with a Dirichlet alpha 0.5 label mix unless stated; fresh noise in every run"
+ },
+ "settings": {
+  "fedavg-n256-h16": {
+   "summary": {
+    "runs": 5,
+    "checks_passed": 4,
+    "auroc_no_noise": {
+     "mean": 0.7518,
+     "sd": 0.0005
+    },
+    "auroc_noise": {
+     "mean": 0.679,
+     "sd": 0.0325
+    }
+   },
+   "attacks_pooled": {
+    "with_noise/coordinator_view": {
+     "canaries": 640,
+     "right": 526,
+     "share_right": 0.821875,
+     "interval": [
+      0.7903370776021957,
+      0.8495718689461479
+     ],
+     "epsilon_shown": 7.921052169393036
+    },
+    "with_noise/released_model": {
+     "canaries": 640,
+     "right": 332,
+     "share_right": 0.51875,
+     "interval": [
+      0.48004296826675297,
+      0.557233281046743
+     ],
+     "epsilon_shown": 0.0
+    },
+    "with_noise/own_record": {
+     "people": 1280,
+     "right": 874,
+     "share_right": 0.6828125,
+     "interval": [
+      0.6568024883669705,
+      0.7077284631148946
+     ],
+     "epsilon_shown": 3.535628525399558
+    },
+    "without_noise/coordinator_view": {
+     "canaries": 640,
+     "right": 640,
+     "share_right": 1.0,
+     "interval": [
+      0.9940333150265532,
+      1.0
+     ],
+     "epsilon_shown": 35.62670409885589
+    },
+    "without_noise/released_model": {
+     "canaries": 640,
+     "right": 350,
+     "share_right": 0.546875,
+     "interval": [
+      0.5081422353390297,
+      0.5850483879447097
+     ],
+     "epsilon_shown": 0.23850560982221225
+    },
+    "without_noise/own_record": {
+     "people": 1280,
+     "right": 1280,
+     "share_right": 1.0,
+     "interval": [
+      0.9970077305486907,
+      0.9999999999999999
+     ],
+     "epsilon_shown": 40.03499965221876
+    },
+    "receipts": {
+     "mu": 1.632993161855452,
+     "epsilon": 7.80888272621333,
+     "share_right_at_most": 0.7928919108787373
+    }
+   },
+   "removal_pooled": {
+    "devices": 1920,
+    "stated_power": 0.1375361830700191,
+    "held_found": 0.17864583333333334,
+    "held_mean_z": 1.4048229794939189,
+    "removed_found": 0.010416666666666666,
+    "removed_mean_z": -0.021033871788281124,
+    "later_rounds_found": 0.0067708333333333336,
+    "later_rounds_mean_z": -0.006458306948365853
+   },
+   "per_run": [
+    {
+     "checks_passed": true,
+     "seconds": 232.3909375667572,
+     "auroc_noise": 0.6996417875948753,
+     "auroc_no_noise": 0.7514085078198341,
+     "accuracy_noise": 0.6539792387543253,
+     "accuracy_no_noise": 0.6648274572150005,
+     "run": "20261202-160749-fedavg-n256-h16",
+     "attacks": {
+      "with_noise": {
+       "noise": "device",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 100,
+        "share_right": 0.78125,
+        "interval": [
+         0.7020141264304118,
+         0.8440957508769025
+        ],
+        "epsilon_shown": 5.097836211120911
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 60,
+        "share_right": 0.46875,
+        "interval": [
+         0.38447328031492234,
+         0.5548478444287094
+        ],
+        "epsilon_shown": 0.0
+       },
+       "own_record": {
+        "people": 256,
+        "right": 165,
+        "share_right": 0.64453125,
+        "interval": [
+         0.5841550362636819,
+         0.7006338505042567
+        ],
+        "epsilon_shown": 1.8862707648068462,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        },
+        "mu_between_the_two_records": {
+         "median": 0.9839345961718342,
+         "p05": 0.4888809316459641,
+         "p95": 1.4864615022788512
+        },
+        "share_right_expected": 0.6937642549923646
+       }
+      },
+      "without_noise": {
+       "noise": "none",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 128,
+        "share_right": 1.0,
+        "interval": [
+         0.9708620041018919,
+         0.9999999999999999
+        ],
+        "epsilon_shown": 25.03277798308567
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 64,
+        "share_right": 0.5,
+        "interval": [
+         0.41465072364379996,
+         0.5853492763562
+        ],
+        "epsilon_shown": 0.0
+       },
+       "own_record": {
+        "people": 256,
+        "right": 256,
+        "share_right": 1.0,
+        "interval": [
+         0.9852156082782743,
+         1.0
+        ],
+        "epsilon_shown": 29.660022198963574,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        }
+       }
+      },
+      "within_receipts": true
+     },
+     "removal": {
+      "devices": 384,
+      "people_in_the_average": 384,
+      "stated_power": 0.1375361830700191,
+      "held": {
+       "mean_z": 1.4075608571018623,
+       "found": 0.1796875
+      },
+      "removed": {
+       "mean_z": -0.014167040218738672,
+       "found": 0.0078125
+      },
+      "removed_later_rounds": {
+       "mean_z": 0.10551317643399682,
+       "found": 0.0026041666666666665
+      }
+     },
+     "removal_p05": {
+      "before": {
+       "uploads": 3,
+       "z": 1.6907854023300652,
+       "p": 0.04543889809715185,
+       "found": false,
+       "z_later": 1.6631880558636039,
+       "p_later": 0.09627479776974737
+      },
+      "after": {
+       "uploads": 3,
+       "z": 0.6409807527642465,
+       "p": 0.2607675940632299,
+       "found": false,
+       "z_later": 1.6625535991825107,
+       "p_later": 0.09640182582820095
+      },
+      "stated_power": 0.07326475912314351
+     }
+    },
+    {
+     "checks_passed": true,
+     "seconds": 232.1614706516266,
+     "auroc_noise": 0.6445671886454734,
+     "auroc_no_noise": 0.7523252029397832,
+     "accuracy_noise": 0.5979612830823904,
+     "accuracy_no_noise": 0.6618348452258487,
+     "run": "20261202-161142-fedavg-n256-h16",
+     "attacks": {
+      "with_noise": {
+       "noise": "device",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 103,
+        "share_right": 0.8046875,
+        "interval": [
+         0.7275577251368665,
+         0.8640613086127239
+        ],
+        "epsilon_shown": 5.909563130127192
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 59,
+        "share_right": 0.4609375,
+        "interval": [
+         0.3769796782209271,
+         0.5471717277086126
+        ],
+        "epsilon_shown": 0.0
+       },
+       "own_record": {
+        "people": 256,
+        "right": 182,
+        "share_right": 0.7109375,
+        "interval": [
+         0.6526102453641551,
+         0.7630275893782419
+        ],
+        "epsilon_shown": 3.569405430798178,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        },
+        "mu_between_the_two_records": {
+         "median": 1.0177818632031326,
+         "p05": 0.47350560858370955,
+         "p95": 1.47000962960657
+        },
+        "share_right_expected": 0.6942260082456306
+       }
+      },
+      "without_noise": {
+       "noise": "none",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 128,
+        "share_right": 1.0,
+        "interval": [
+         0.9708620041018919,
+         0.9999999999999999
+        ],
+        "epsilon_shown": 25.03277798308567
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 69,
+        "share_right": 0.5390625,
+        "interval": [
+         0.4528282722913874,
+         0.6230203217790728
+        ],
+        "epsilon_shown": 0.0
+       },
+       "own_record": {
+        "people": 256,
+        "right": 256,
+        "share_right": 1.0,
+        "interval": [
+         0.9852156082782743,
+         1.0
+        ],
+        "epsilon_shown": 29.660022198963574,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        }
+       }
+      },
+      "within_receipts": true
+     },
+     "removal": {
+      "devices": 384,
+      "people_in_the_average": 384,
+      "stated_power": 0.1375361830700191,
+      "held": {
+       "mean_z": 1.3466712500212477,
+       "found": 0.15885416666666666
+      },
+      "removed": {
+       "mean_z": -0.136842392703622,
+       "found": 0.010416666666666666
+      },
+      "removed_later_rounds": {
+       "mean_z": -0.08438223822671283,
+       "found": 0.0078125
+      }
+     },
+     "removal_p05": {
+      "before": {
+       "uploads": 3,
+       "z": 1.1191529158389293,
+       "p": 0.13153745416499668,
+       "found": false,
+       "z_later": -0.1746402331406237,
+       "p_later": 0.8613623328919433
+      },
+      "after": {
+       "uploads": 3,
+       "z": 0.10801757881116887,
+       "p": 0.45699087396127014,
+       "found": false,
+       "z_later": -0.14205891634324994,
+       "p_later": 0.8870334689984419
+      },
+      "stated_power": 0.07326475912314351
+     }
+    },
+    {
+     "checks_passed": false,
+     "seconds": 233.73124742507935,
+     "auroc_noise": 0.7145603992491428,
+     "auroc_no_noise": 0.7517194012557147,
+     "accuracy_noise": 0.6253623866080613,
+     "accuracy_no_noise": 0.6642663424670345,
+     "run": "20261202-161534-fedavg-n256-h16",
+     "attacks": {
+      "with_noise": {
+       "noise": "device",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 116,
+        "share_right": 0.90625,
+        "interval": [
+         0.8432686438028733,
+         0.945556734529914
+        ],
+        "epsilon_shown": 10.723636893703247
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 78,
+        "share_right": 0.609375,
+        "interval": [
+         0.522844879109364,
+         0.6895311842879249
+        ],
+        "epsilon_shown": 0.6667343858238236
+       },
+       "own_record": {
+        "people": 256,
+        "right": 179,
+        "share_right": 0.69921875,
+        "interval": [
+         0.6404342930505721,
+         0.7521125508728027
+        ],
+        "epsilon_shown": 3.2503911639269654,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        },
+        "mu_between_the_two_records": {
+         "median": 1.0222202479469351,
+         "p05": 0.49725802732283914,
+         "p95": 1.477099238571479
+        },
+        "share_right_expected": 0.6960029526522918
+       }
+      },
+      "without_noise": {
+       "noise": "none",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 128,
+        "share_right": 1.0,
+        "interval": [
+         0.9708620041018919,
+         0.9999999999999999
+        ],
+        "epsilon_shown": 25.03277798308567
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 73,
+        "share_right": 0.5703125,
+        "interval": [
+         0.4837377469365458,
+         0.6527897223902828
+        ],
+        "epsilon_shown": 0.0
+       },
+       "own_record": {
+        "people": 256,
+        "right": 256,
+        "share_right": 1.0,
+        "interval": [
+         0.9852156082782743,
+         1.0
+        ],
+        "epsilon_shown": 29.660022198963574,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        }
+       }
+      },
+      "within_receipts": false
+     },
+     "removal": {
+      "devices": 384,
+      "people_in_the_average": 384,
+      "stated_power": 0.1375361830700191,
+      "held": {
+       "mean_z": 1.470940824772196,
+       "found": 0.19791666666666666
+      },
+      "removed": {
+       "mean_z": 0.11300976789719915,
+       "found": 0.010416666666666666
+      },
+      "removed_later_rounds": {
+       "mean_z": 0.050027512563806394,
+       "found": 0.0078125
+      }
+     },
+     "removal_p05": {
+      "before": {
+       "uploads": 3,
+       "z": 1.3041799611746587,
+       "p": 0.09608611528853583,
+       "found": false,
+       "z_later": 0.3425721336960397,
+       "p_later": 0.7319203689533352
+      },
+      "after": {
+       "uploads": 3,
+       "z": 0.3540274262569537,
+       "p": 0.36165916470976045,
+       "found": false,
+       "z_later": 0.3523921418354268,
+       "p_later": 0.7245441944245987
+      },
+      "stated_power": 0.07326475912314351
+     }
+    },
+    {
+     "checks_passed": true,
+     "seconds": 233.1454701423645,
+     "auroc_noise": 0.6919715001513053,
+     "auroc_no_noise": 0.7524516424331926,
+     "accuracy_noise": 0.6113345179089124,
+     "accuracy_no_noise": 0.6678200692041523,
+     "run": "20261202-161927-fedavg-n256-h16",
+     "attacks": {
+      "with_noise": {
+       "noise": "device",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 105,
+        "share_right": 0.8203125,
+        "interval": [
+         0.7447821997086049,
+         0.8771762716691697
+        ],
+        "epsilon_shown": 6.494699386597216
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 70,
+        "share_right": 0.546875,
+        "interval": [
+         0.46052480149159786,
+         0.6304935113929545
+        ],
+        "epsilon_shown": 0.0
+       },
+       "own_record": {
+        "people": 256,
+        "right": 168,
+        "share_right": 0.65625,
+        "interval": [
+         0.5961429903472982,
+         0.7117368872396624
+        ],
+        "epsilon_shown": 2.1626890982948126,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        },
+        "mu_between_the_two_records": {
+         "median": 1.0270415282016292,
+         "p05": 0.4989954738051407,
+         "p95": 1.459362672846727
+        },
+        "share_right_expected": 0.6958508316019358
+       }
+      },
+      "without_noise": {
+       "noise": "none",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 128,
+        "share_right": 1.0,
+        "interval": [
+         0.9708620041018919,
+         0.9999999999999999
+        ],
+        "epsilon_shown": 25.03277798308567
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 67,
+        "share_right": 0.5234375,
+        "interval": [
+         0.43749638578492134,
+         0.6080127706573549
+        ],
+        "epsilon_shown": 0.0
+       },
+       "own_record": {
+        "people": 256,
+        "right": 256,
+        "share_right": 1.0,
+        "interval": [
+         0.9852156082782743,
+         1.0
+        ],
+        "epsilon_shown": 29.660022198963574,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        }
+       }
+      },
+      "within_receipts": true
+     },
+     "removal": {
+      "devices": 384,
+      "people_in_the_average": 384,
+      "stated_power": 0.1375361830700191,
+      "held": {
+       "mean_z": 1.3697693618103404,
+       "found": 0.15885416666666666
+      },
+      "removed": {
+       "mean_z": -0.09018965262651767,
+       "found": 0.0078125
+      },
+      "removed_later_rounds": {
+       "mean_z": -0.046777448394505726,
+       "found": 0.0078125
+      }
+     },
+     "removal_p05": {
+      "before": {
+       "uploads": 3,
+       "z": 0.7274743568006129,
+       "p": 0.23346770929522054,
+       "found": false,
+       "z_later": 0.4396389622474164,
+       "p_later": 0.6601986168143694
+      },
+      "after": {
+       "uploads": 3,
+       "z": -0.33668283987308717,
+       "p": 0.6318219996523751,
+       "found": false,
+       "z_later": 0.3969897164223978,
+       "p_later": 0.6913750439517996
+      },
+      "stated_power": 0.07326475912314351
+     }
+    },
+    {
+     "checks_passed": true,
+     "seconds": 233.08169078826904,
+     "auroc_noise": 0.6444866648012005,
+     "auroc_no_noise": 0.751326770578476,
+     "accuracy_noise": 0.4618909567006453,
+     "accuracy_no_noise": 0.6671654353315253,
+     "run": "20261202-162321-fedavg-n256-h16",
+     "attacks": {
+      "with_noise": {
+       "noise": "device",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 102,
+        "share_right": 0.796875,
+        "interval": [
+         0.7190057513712909,
+         0.8574435635642075
+        ],
+        "epsilon_shown": 5.6307977634801425
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 65,
+        "share_right": 0.5078125,
+        "interval": [
+         0.4222456986856391,
+         0.5929240201284529
+        ],
+        "epsilon_shown": 0.0
+       },
+       "own_record": {
+        "people": 256,
+        "right": 180,
+        "share_right": 0.703125,
+        "interval": [
+         0.6444881547852961,
+         0.7557556860777528
+        ],
+        "epsilon_shown": 3.35557637482484,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        },
+        "mu_between_the_two_records": {
+         "median": 0.9742602737642835,
+         "p05": 0.4788804822106781,
+         "p95": 1.4676808499399043
+        },
+        "share_right_expected": 0.6906083709051476
+       }
+      },
+      "without_noise": {
+       "noise": "none",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 128,
+        "share_right": 1.0,
+        "interval": [
+         0.9708620041018919,
+         0.9999999999999999
+        ],
+        "epsilon_shown": 25.03277798308567
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 77,
+        "share_right": 0.6015625,
+        "interval": [
+         0.5149808076118778,
+         0.682225536971319
+        ],
+        "epsilon_shown": 0.5123899403889729
+       },
+       "own_record": {
+        "people": 256,
+        "right": 256,
+        "share_right": 1.0,
+        "interval": [
+         0.9852156082782743,
+         1.0
+        ],
+        "epsilon_shown": 29.660022198963574,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        }
+       }
+      },
+      "within_receipts": true
+     },
+     "removal": {
+      "devices": 384,
+      "people_in_the_average": 384,
+      "stated_power": 0.1375361830700191,
+      "held": {
+       "mean_z": 1.4291726037639492,
+       "found": 0.19791666666666666
+      },
+      "removed": {
+       "mean_z": 0.02301995871027358,
+       "found": 0.015625
+      },
+      "removed_later_rounds": {
+       "mean_z": -0.05667253711841393,
+       "found": 0.0078125
+      }
+     },
+     "removal_p05": {
+      "before": {
+       "uploads": 3,
+       "z": 1.579446626483816,
+       "p": 0.05711682486702725,
+       "found": false,
+       "z_later": 0.15714728796196234,
+       "p_later": 0.8751287701250788
+      },
+      "after": {
+       "uploads": 3,
+       "z": 0.4688105070774392,
+       "p": 0.31960254447796854,
+       "found": false,
+       "z_later": 0.16682825748374264,
+       "p_later": 0.8675051840005634
+      },
+      "stated_power": 0.07326475912314351
+     }
+    }
+   ]
+  },
+  "fedavg-n256-h256": {
+   "summary": {
+    "runs": 5,
+    "checks_passed": 5,
+    "auroc_no_noise": {
+     "mean": 0.762,
+     "sd": 0.0001
+    },
+    "auroc_noise": {
+     "mean": 0.7029,
+     "sd": 0.0482
+    }
+   },
+   "attacks_pooled": {
+    "with_noise/coordinator_view": {
+     "canaries": 640,
+     "right": 497,
+     "share_right": 0.7765625,
+     "interval": [
+      0.7426939970536917,
+      0.8071306803203706
+     ],
+     "epsilon_shown": 6.157794567235089
+    },
+    "with_noise/released_model": {
+     "canaries": 640,
+     "right": 347,
+     "share_right": 0.5421875,
+     "interval": [
+      0.5034505211082583,
+      0.5804210398471072
+     ],
+     "epsilon_shown": 0.15494839134475624
+    },
+    "with_noise/own_record": {
+     "people": 1280,
+     "right": 876,
+     "share_right": 0.684375,
+     "interval": [
+      0.6583939451010221,
+      0.7092526555388075
+     ],
+     "epsilon_shown": 3.5779570055455023
+    },
+    "without_noise/coordinator_view": {
+     "canaries": 640,
+     "right": 640,
+     "share_right": 1.0,
+     "interval": [
+      0.9940333150265532,
+      1.0
+     ],
+     "epsilon_shown": 35.62670409885589
+    },
+    "without_noise/released_model": {
+     "canaries": 640,
+     "right": 492,
+     "share_right": 0.76875,
+     "interval": [
+      0.7345383338744632,
+      0.7997545729523091
+     ],
+     "epsilon_shown": 5.884485660521834
+    },
+    "without_noise/own_record": {
+     "people": 1280,
+     "right": 1280,
+     "share_right": 1.0,
+     "interval": [
+      0.9970077305486907,
+      0.9999999999999999
+     ],
+     "epsilon_shown": 40.03499965221876
+    },
+    "receipts": {
+     "mu": 1.632993161855452,
+     "epsilon": 7.80888272621333,
+     "share_right_at_most": 0.7928919108787373
+    }
+   },
+   "removal_pooled": {
+    "devices": 1920,
+    "stated_power": 0.998867994869386,
+    "held_found": 0.9989583333333333,
+    "held_mean_z": 5.6581046292173385,
+    "removed_found": 0.013020833333333334,
+    "removed_mean_z": 0.0034189212597244304,
+    "later_rounds_found": 0.011979166666666667,
+    "later_rounds_mean_z": -0.0682197853268615
+   },
+   "per_run": [
+    {
+     "checks_passed": true,
+     "seconds": 239.37280988693237,
+     "auroc_noise": 0.6219274323828319,
+     "auroc_no_noise": 0.7618340507499638,
+     "accuracy_noise": 0.465538202562424,
+     "accuracy_no_noise": 0.7012063967081268,
+     "run": "20261202-162714-fedavg-n256-h256",
+     "attacks": {
+      "with_noise": {
+       "noise": "device",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 104,
+        "share_right": 0.8125,
+        "interval": [
+         0.7361492727731167,
+         0.8706394797905659
+        ],
+        "epsilon_shown": 6.197304502541568
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 62,
+        "share_right": 0.484375,
+        "interval": [
+         0.3995214745657504,
+         0.5701390878060655
+        ],
+        "epsilon_shown": 0.0
+       },
+       "own_record": {
+        "people": 256,
+        "right": 170,
+        "share_right": 0.6640625,
+        "interval": [
+         0.6041561810850576,
+         0.7191176903812512
+        ],
+        "epsilon_shown": 2.3515606475340163,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        },
+        "mu_between_the_two_records": {
+         "median": 0.9802684798605376,
+         "p05": 0.5485242153603406,
+         "p95": 1.3476389030265965
+        },
+        "share_right_expected": 0.6844577921194047
+       }
+      },
+      "without_noise": {
+       "noise": "none",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 128,
+        "share_right": 1.0,
+        "interval": [
+         0.9708620041018919,
+         0.9999999999999999
+        ],
+        "epsilon_shown": 25.03277798308567
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 99,
+        "share_right": 0.7734375,
+        "interval": [
+         0.6935716289452745,
+         0.8373685295479476
+        ],
+        "epsilon_shown": 4.842608822193033
+       },
+       "own_record": {
+        "people": 256,
+        "right": 256,
+        "share_right": 1.0,
+        "interval": [
+         0.9852156082782743,
+         1.0
+        ],
+        "epsilon_shown": 29.660022198963574,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        }
+       }
+      },
+      "within_receipts": true
+     },
+     "removal": {
+      "devices": 384,
+      "people_in_the_average": 384,
+      "stated_power": 0.998867994869386,
+      "held": {
+       "mean_z": 5.658386638390335,
+       "found": 0.9973958333333334
+      },
+      "removed": {
+       "mean_z": -0.0013771755489975085,
+       "found": 0.013020833333333334
+      },
+      "removed_later_rounds": {
+       "mean_z": -0.0956443760640958,
+       "found": 0.005208333333333333
+      }
+     },
+     "removal_p05": {
+      "before": {
+       "uploads": 3,
+       "z": 2.825371773012561,
+       "p": 0.0023612892958602212,
+       "found": true,
+       "z_later": 1.0089557646083414,
+       "p_later": 0.3129958493382543
+      },
+      "after": {
+       "uploads": 3,
+       "z": -1.1526264796985737,
+       "p": 0.8754681351310202,
+       "found": false,
+       "z_later": 1.0000329924065963,
+       "p_later": 0.31729454173324356
+      },
+      "stated_power": 0.9489332690603001
+     }
+    },
+    {
+     "checks_passed": true,
+     "seconds": 237.03031039237976,
+     "auroc_noise": 0.715214473034659,
+     "auroc_no_noise": 0.7620638048502963,
+     "accuracy_noise": 0.5281960160852894,
+     "accuracy_no_noise": 0.6998036098382119,
+     "run": "20261202-163114-fedavg-n256-h256",
+     "attacks": {
+      "with_noise": {
+       "noise": "device",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 98,
+        "share_right": 0.765625,
+        "interval": [
+         0.6851629806940097,
+         0.8306074589851203
+        ],
+        "epsilon_shown": 4.59428026038959
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 76,
+        "share_right": 0.59375,
+        "interval": [
+         0.5071382471838718,
+         0.674898378585233
+        ],
+        "epsilon_shown": 0.3626435176168355
+       },
+       "own_record": {
+        "people": 256,
+        "right": 169,
+        "share_right": 0.66015625,
+        "interval": [
+         0.600147440924096,
+         0.7154294336025387
+        ],
+        "epsilon_shown": 2.256657391784488,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        },
+        "mu_between_the_two_records": {
+         "median": 1.006563149023167,
+         "p05": 0.5565622360185077,
+         "p95": 1.3660703477005305
+        },
+        "share_right_expected": 0.6894592121069079
+       }
+      },
+      "without_noise": {
+       "noise": "none",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 128,
+        "share_right": 1.0,
+        "interval": [
+         0.9708620041018919,
+         0.9999999999999999
+        ],
+        "epsilon_shown": 25.03277798308567
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 105,
+        "share_right": 0.8203125,
+        "interval": [
+         0.7447821997086049,
+         0.8771762716691697
+        ],
+        "epsilon_shown": 6.494699386597216
+       },
+       "own_record": {
+        "people": 256,
+        "right": 256,
+        "share_right": 1.0,
+        "interval": [
+         0.9852156082782743,
+         1.0
+        ],
+        "epsilon_shown": 29.660022198963574,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        }
+       }
+      },
+      "within_receipts": true
+     },
+     "removal": {
+      "devices": 384,
+      "people_in_the_average": 384,
+      "stated_power": 0.998867994869386,
+      "held": {
+       "mean_z": 5.664433771552442,
+       "found": 1.0
+      },
+      "removed": {
+       "mean_z": 0.014177404839187816,
+       "found": 0.010416666666666666
+      },
+      "removed_later_rounds": {
+       "mean_z": -0.0674961625363606,
+       "found": 0.013020833333333334
+      }
+     },
+     "removal_p05": {
+      "before": {
+       "uploads": 3,
+       "z": 4.871236724119882,
+       "p": 5.545093439701161e-07,
+       "found": true,
+       "z_later": -1.2896343620299227,
+       "p_later": 0.19717763918748565
+      },
+      "after": {
+       "uploads": 3,
+       "z": 0.8626765949620012,
+       "p": 0.19415765213482633,
+       "found": false,
+       "z_later": -1.2759516261566983,
+       "p_later": 0.20197261964709012
+      },
+      "stated_power": 0.9489332690603001
+     }
+    },
+    {
+     "checks_passed": true,
+     "seconds": 237.13154196739197,
+     "auroc_noise": 0.7092498174277023,
+     "auroc_no_noise": 0.7620147062319933,
+     "accuracy_noise": 0.6331244739549238,
+     "accuracy_no_noise": 0.7003647245861778,
+     "run": "20261202-163511-fedavg-n256-h256",
+     "attacks": {
+      "with_noise": {
+       "noise": "device",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 91,
+        "share_right": 0.7109375,
+        "interval": [
+         0.6271652314384711,
+         0.7824171765420146
+        ],
+        "epsilon_shown": 3.019910815130635
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 67,
+        "share_right": 0.5234375,
+        "interval": [
+         0.43749638578492134,
+         0.6080127706573549
+        ],
+        "epsilon_shown": 0.0
+       },
+       "own_record": {
+        "people": 256,
+        "right": 187,
+        "share_right": 0.73046875,
+        "interval": [
+         0.673001975362034,
+         0.781120844078733
+        ],
+        "epsilon_shown": 4.125433948726486,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        },
+        "mu_between_the_two_records": {
+         "median": 0.9933486136609775,
+         "p05": 0.5562765459905176,
+         "p95": 1.3557726207035334
+        },
+        "share_right_expected": 0.6883143650221952
+       }
+      },
+      "without_noise": {
+       "noise": "none",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 128,
+        "share_right": 1.0,
+        "interval": [
+         0.9708620041018919,
+         0.9999999999999999
+        ],
+        "epsilon_shown": 25.03277798308567
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 96,
+        "share_right": 0.75,
+        "interval": [
+         0.668442772812453,
+         0.816988229238493
+        ],
+        "epsilon_shown": 4.1167626745793955
+       },
+       "own_record": {
+        "people": 256,
+        "right": 256,
+        "share_right": 1.0,
+        "interval": [
+         0.9852156082782743,
+         1.0
+        ],
+        "epsilon_shown": 29.660022198963574,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        }
+       }
+      },
+      "within_receipts": true
+     },
+     "removal": {
+      "devices": 384,
+      "people_in_the_average": 384,
+      "stated_power": 0.998867994869386,
+      "held": {
+       "mean_z": 5.602083378302278,
+       "found": 1.0
+      },
+      "removed": {
+       "mean_z": -0.10735185513898153,
+       "found": 0.0078125
+      },
+      "removed_later_rounds": {
+       "mean_z": -0.0695697600717225,
+       "found": 0.018229166666666668
+      }
+     },
+     "removal_p05": {
+      "before": {
+       "uploads": 3,
+       "z": 3.9307174251409807,
+       "p": 4.234638226015543e-05,
+       "found": true,
+       "z_later": 0.2200102057033471,
+       "p_later": 0.8258632064340041
+      },
+      "after": {
+       "uploads": 3,
+       "z": -0.07525463698217867,
+       "p": 0.5299939432351479,
+       "found": false,
+       "z_later": 0.23342512451759764,
+       "p_later": 0.8154313054182323
+      },
+      "stated_power": 0.9489332690603001
+     }
+    },
+    {
+     "checks_passed": true,
+     "seconds": 237.6262228488922,
+     "auroc_noise": 0.7172558641546746,
+     "auroc_no_noise": 0.762075569526387,
+     "accuracy_noise": 0.6455625175348358,
+     "accuracy_no_noise": 0.7003647245861778,
+     "run": "20261202-163908-fedavg-n256-h256",
+     "attacks": {
+      "with_noise": {
+       "noise": "device",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 100,
+        "share_right": 0.78125,
+        "interval": [
+         0.7020141264304118,
+         0.8440957508769025
+        ],
+        "epsilon_shown": 5.097836211120911
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 65,
+        "share_right": 0.5078125,
+        "interval": [
+         0.4222456986856391,
+         0.5929240201284529
+        ],
+        "epsilon_shown": 0.0
+       },
+       "own_record": {
+        "people": 256,
+        "right": 177,
+        "share_right": 0.69140625,
+        "interval": [
+         0.6323406743588921,
+         0.7448121756851348
+        ],
+        "epsilon_shown": 3.0433574440281053,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        },
+        "mu_between_the_two_records": {
+         "median": 0.9886886959181274,
+         "p05": 0.5213577909133182,
+         "p95": 1.3068212673564525
+        },
+        "share_right_expected": 0.6836289968970277
+       }
+      },
+      "without_noise": {
+       "noise": "none",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 128,
+        "share_right": 1.0,
+        "interval": [
+         0.9708620041018919,
+         0.9999999999999999
+        ],
+        "epsilon_shown": 25.03277798308567
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 91,
+        "share_right": 0.7109375,
+        "interval": [
+         0.6271652314384711,
+         0.7824171765420146
+        ],
+        "epsilon_shown": 3.019910815130635
+       },
+       "own_record": {
+        "people": 256,
+        "right": 256,
+        "share_right": 1.0,
+        "interval": [
+         0.9852156082782743,
+         1.0
+        ],
+        "epsilon_shown": 29.660022198963574,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        }
+       }
+      },
+      "within_receipts": true
+     },
+     "removal": {
+      "devices": 384,
+      "people_in_the_average": 384,
+      "stated_power": 0.998867994869386,
+      "held": {
+       "mean_z": 5.701890217225308,
+       "found": 1.0
+      },
+      "removed": {
+       "mean_z": 0.08690280671009522,
+       "found": 0.018229166666666668
+      },
+      "removed_later_rounds": {
+       "mean_z": -0.025249241506236437,
+       "found": 0.013020833333333334
+      }
+     },
+     "removal_p05": {
+      "before": {
+       "uploads": 3,
+       "z": 2.794401298529087,
+       "p": 0.002599795527674367,
+       "found": true,
+       "z_later": 0.6809829935876274,
+       "p_later": 0.49588225138770226
+      },
+      "after": {
+       "uploads": 3,
+       "z": -1.2679130226518063,
+       "p": 0.8975854934958172,
+       "found": false,
+       "z_later": 0.6763731758649089,
+       "p_later": 0.4988037435934013
+      },
+      "stated_power": 0.9489332690603001
+     }
+    },
+    {
+     "checks_passed": true,
+     "seconds": 238.0259563922882,
+     "auroc_noise": 0.7510609135184816,
+     "auroc_no_noise": 0.7620658095933073,
+     "accuracy_noise": 0.6881137192555877,
+     "accuracy_no_noise": 0.7004582437108389,
+     "run": "20261202-164306-fedavg-n256-h256",
+     "attacks": {
+      "with_noise": {
+       "noise": "device",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 104,
+        "share_right": 0.8125,
+        "interval": [
+         0.7361492727731167,
+         0.8706394797905659
+        ],
+        "epsilon_shown": 6.197304502541568
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 77,
+        "share_right": 0.6015625,
+        "interval": [
+         0.5149808076118778,
+         0.682225536971319
+        ],
+        "epsilon_shown": 0.5123899403889729
+       },
+       "own_record": {
+        "people": 256,
+        "right": 173,
+        "share_right": 0.67578125,
+        "interval": [
+         0.616208505855576,
+         0.7301563564297548
+        ],
+        "epsilon_shown": 2.642024223176308,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        },
+        "mu_between_the_two_records": {
+         "median": 1.0124408885833824,
+         "p05": 0.5561938483941524,
+         "p95": 1.4049847906589215
+        },
+        "share_right_expected": 0.691309673312333
+       }
+      },
+      "without_noise": {
+       "noise": "none",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 128,
+        "share_right": 1.0,
+        "interval": [
+         0.9708620041018919,
+         0.9999999999999999
+        ],
+        "epsilon_shown": 25.03277798308567
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 101,
+        "share_right": 0.7890625,
+        "interval": [
+         0.7104917146716522,
+         0.8507878814497541
+        ],
+        "epsilon_shown": 5.360403067654533
+       },
+       "own_record": {
+        "people": 256,
+        "right": 256,
+        "share_right": 1.0,
+        "interval": [
+         0.9852156082782743,
+         1.0
+        ],
+        "epsilon_shown": 29.660022198963574,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        }
+       }
+      },
+      "within_receipts": true
+     },
+     "removal": {
+      "devices": 384,
+      "people_in_the_average": 384,
+      "stated_power": 0.998867994869386,
+      "held": {
+       "mean_z": 5.663729140616334,
+       "found": 0.9973958333333334
+      },
+      "removed": {
+       "mean_z": 0.02474342543731815,
+       "found": 0.015625
+      },
+      "removed_later_rounds": {
+       "mean_z": -0.08313938645589213,
+       "found": 0.010416666666666666
+      }
+     },
+     "removal_p05": {
+      "before": {
+       "uploads": 3,
+       "z": 3.195208330651808,
+       "p": 0.000698649687644491,
+       "found": true,
+       "z_later": 0.2698828443041708,
+       "p_later": 0.7872503858727289
+      },
+      "after": {
+       "uploads": 3,
+       "z": -0.9397840355612458,
+       "p": 0.8263358253601354,
+       "found": false,
+       "z_later": 0.22776253126134166,
+       "p_later": 0.8198308568367803
+      },
+      "stated_power": 0.9489332690603001
+     }
+    }
+   ]
+  },
+  "fedavg-n256-h1024": {
+   "summary": {
+    "runs": 5,
+    "checks_passed": 5,
+    "auroc_no_noise": {
+     "mean": 0.758,
+     "sd": 0.0001
+    },
+    "auroc_noise": {
+     "mean": 0.7269,
+     "sd": 0.0257
+    }
+   },
+   "attacks_pooled": {
+    "with_noise/coordinator_view": {
+     "canaries": 640,
+     "right": 520,
+     "share_right": 0.8125,
+     "interval": [
+      0.7804283942731007,
+      0.8408424276184949
+     ],
+     "epsilon_shown": 7.527783424486378
+    },
+    "with_noise/released_model": {
+     "canaries": 640,
+     "right": 318,
+     "share_right": 0.496875,
+     "interval": [
+      0.4582722357321466,
+      0.5355150560489376
+     ],
+     "epsilon_shown": 0.0
+    },
+    "with_noise/own_record": {
+     "people": 1280,
+     "right": 891,
+     "share_right": 0.69609375,
+     "interval": [
+      0.6703405260130049,
+      0.7206734433115596
+     ],
+     "epsilon_shown": 3.9010966336990127
+    },
+    "without_noise/coordinator_view": {
+     "canaries": 640,
+     "right": 640,
+     "share_right": 1.0,
+     "interval": [
+      0.9940333150265532,
+      1.0
+     ],
+     "epsilon_shown": 35.62670409885589
+    },
+    "without_noise/released_model": {
+     "canaries": 640,
+     "right": 564,
+     "share_right": 0.88125,
+     "interval": [
+      0.8538837891097137,
+      0.9040666135980331
+     ],
+     "epsilon_shown": 10.920263657292535
+    },
+    "without_noise/own_record": {
+     "people": 1280,
+     "right": 1280,
+     "share_right": 1.0,
+     "interval": [
+      0.9970077305486907,
+      0.9999999999999999
+     ],
+     "epsilon_shown": 40.03499965221876
+    },
+    "receipts": {
+     "mu": 1.632993161855452,
+     "epsilon": 7.80888272621333,
+     "share_right_at_most": 0.7928919108787373
+    }
+   },
+   "removal_pooled": {
+    "devices": 1920,
+    "stated_power": 0.999999963574043,
+    "held_found": 1.0,
+    "held_mean_z": 11.371312874720422,
+    "removed_found": 0.015625,
+    "removed_mean_z": 0.12074147965306849,
+    "later_rounds_found": 0.007291666666666667,
+    "later_rounds_mean_z": -0.017205667395329152
+   },
+   "per_run": [
+    {
+     "checks_passed": true,
+     "seconds": 247.94709968566895,
+     "auroc_noise": 0.7144258352708999,
+     "auroc_no_noise": 0.758093481658993,
+     "accuracy_noise": 0.6511736650144955,
+     "accuracy_no_noise": 0.7013934349574488,
+     "run": "20261202-164704-fedavg-n256-h1024",
+     "attacks": {
+      "with_noise": {
+       "noise": "device",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 105,
+        "share_right": 0.8203125,
+        "interval": [
+         0.7447821997086049,
+         0.8771762716691697
+        ],
+        "epsilon_shown": 6.494699386597216
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 53,
+        "share_right": 0.4140625,
+        "interval": [
+         0.3324500931647407,
+         0.5006829998802466
+        ],
+        "epsilon_shown": 0.0
+       },
+       "own_record": {
+        "people": 256,
+        "right": 183,
+        "share_right": 0.71484375,
+        "interval": [
+         0.6566785852737663,
+         0.7666562464083045
+        ],
+        "epsilon_shown": 3.6781016027690034,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        },
+        "mu_between_the_two_records": {
+         "median": 1.0569111702817757,
+         "p05": 0.6020306626950612,
+         "p95": 1.3882343271252222
+        },
+        "share_right_expected": 0.6968079735693639
+       }
+      },
+      "without_noise": {
+       "noise": "none",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 128,
+        "share_right": 1.0,
+        "interval": [
+         0.9708620041018919,
+         0.9999999999999999
+        ],
+        "epsilon_shown": 25.03277798308567
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 110,
+        "share_right": 0.859375,
+        "interval": [
+         0.7886460265596023,
+         0.9091610388886326
+        ],
+        "epsilon_shown": 8.156955394520455
+       },
+       "own_record": {
+        "people": 256,
+        "right": 256,
+        "share_right": 1.0,
+        "interval": [
+         0.9852156082782743,
+         1.0
+        ],
+        "epsilon_shown": 29.660022198963574,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        }
+       }
+      },
+      "within_receipts": true
+     },
+     "removal": {
+      "devices": 384,
+      "people_in_the_average": 384,
+      "stated_power": 0.999999963574043,
+      "held": {
+       "mean_z": 11.319769098245098,
+       "found": 1.0
+      },
+      "removed": {
+       "mean_z": 0.012660965040528336,
+       "found": 0.013020833333333334
+      },
+      "removed_later_rounds": {
+       "mean_z": 0.09070276839491415,
+       "found": 0.010416666666666666
+      }
+     },
+     "removal_p05": {
+      "before": {
+       "uploads": 3,
+       "z": 8.431155529360808,
+       "p": 1.7113424670016398e-17,
+       "found": true,
+       "z_later": -0.05959014193930284,
+       "p_later": 0.9524820700096459
+      },
+      "after": {
+       "uploads": 3,
+       "z": 0.4653417422918834,
+       "p": 0.3208433733266842,
+       "found": false,
+       "z_later": -0.04488992402571754,
+       "p_later": 0.9641950482124785
+      },
+      "stated_power": 0.9999999921566595
+     }
+    },
+    {
+     "checks_passed": true,
+     "seconds": 247.79801678657532,
+     "auroc_noise": 0.7534430406084964,
+     "auroc_no_noise": 0.7581523402103756,
+     "accuracy_noise": 0.6610866922285608,
+     "accuracy_no_noise": 0.7002712054615169,
+     "run": "20261202-165112-fedavg-n256-h1024",
+     "attacks": {
+      "with_noise": {
+       "noise": "device",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 104,
+        "share_right": 0.8125,
+        "interval": [
+         0.7361492727731167,
+         0.8706394797905659
+        ],
+        "epsilon_shown": 6.197304502541568
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 62,
+        "share_right": 0.484375,
+        "interval": [
+         0.3995214745657504,
+         0.5701390878060655
+        ],
+        "epsilon_shown": 0.0
+       },
+       "own_record": {
+        "people": 256,
+        "right": 188,
+        "share_right": 0.734375,
+        "interval": [
+         0.6770956545136657,
+         0.7847241618667753
+        ],
+        "epsilon_shown": 4.2405612737634995,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        },
+        "mu_between_the_two_records": {
+         "median": 1.0468365064526577,
+         "p05": 0.6124890875310669,
+         "p95": 1.36355190670062
+        },
+        "share_right_expected": 0.6959751494087245
+       }
+      },
+      "without_noise": {
+       "noise": "none",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 128,
+        "share_right": 1.0,
+        "interval": [
+         0.9708620041018919,
+         0.9999999999999999
+        ],
+        "epsilon_shown": 25.03277798308567
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 113,
+        "share_right": 0.8828125,
+        "interval": [
+         0.8156324042590186,
+         0.9276838176314923
+        ],
+        "epsilon_shown": 9.338802300797852
+       },
+       "own_record": {
+        "people": 256,
+        "right": 256,
+        "share_right": 1.0,
+        "interval": [
+         0.9852156082782743,
+         1.0
+        ],
+        "epsilon_shown": 29.660022198963574,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        }
+       }
+      },
+      "within_receipts": true
+     },
+     "removal": {
+      "devices": 384,
+      "people_in_the_average": 384,
+      "stated_power": 0.999999963574043,
+      "held": {
+       "mean_z": 11.346502135901543,
+       "found": 1.0
+      },
+      "removed": {
+       "mean_z": 0.06857938597698672,
+       "found": 0.005208333333333333
+      },
+      "removed_later_rounds": {
+       "mean_z": -0.0684320543946576,
+       "found": 0.010416666666666666
+      }
+     },
+     "removal_p05": {
+      "before": {
+       "uploads": 3,
+       "z": 7.8547149155410505,
+       "p": 2.0034123377360835e-15,
+       "found": true,
+       "z_later": 1.340022261870803,
+       "p_later": 0.1802381074775803
+      },
+      "after": {
+       "uploads": 3,
+       "z": -0.11892503580238538,
+       "p": 0.5473326265929668,
+       "found": false,
+       "z_later": 1.3596558894023147,
+       "p_later": 0.17393884303095475
+      },
+      "stated_power": 0.9999999921566595
+     }
+    },
+    {
+     "checks_passed": true,
+     "seconds": 249.52797865867615,
+     "auroc_noise": 0.7481259345795379,
+     "auroc_no_noise": 0.7580299453739184,
+     "accuracy_noise": 0.6726830636865239,
+     "accuracy_no_noise": 0.7004582437108389,
+     "run": "20261202-165519-fedavg-n256-h1024",
+     "attacks": {
+      "with_noise": {
+       "noise": "device",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 103,
+        "share_right": 0.8046875,
+        "interval": [
+         0.7275577251368665,
+         0.8640613086127239
+        ],
+        "epsilon_shown": 5.909563130127192
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 65,
+        "share_right": 0.5078125,
+        "interval": [
+         0.4222456986856391,
+         0.5929240201284529
+        ],
+        "epsilon_shown": 0.0
+       },
+       "own_record": {
+        "people": 256,
+        "right": 177,
+        "share_right": 0.69140625,
+        "interval": [
+         0.6323406743588921,
+         0.7448121756851348
+        ],
+        "epsilon_shown": 3.0433574440281053,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        },
+        "mu_between_the_two_records": {
+         "median": 1.03010494878477,
+         "p05": 0.6188928888756616,
+         "p95": 1.2995798963693388
+        },
+        "share_right_expected": 0.6914471361296387
+       }
+      },
+      "without_noise": {
+       "noise": "none",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 128,
+        "share_right": 1.0,
+        "interval": [
+         0.9708620041018919,
+         0.9999999999999999
+        ],
+        "epsilon_shown": 25.03277798308567
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 113,
+        "share_right": 0.8828125,
+        "interval": [
+         0.8156324042590186,
+         0.9276838176314923
+        ],
+        "epsilon_shown": 9.338802300797852
+       },
+       "own_record": {
+        "people": 256,
+        "right": 256,
+        "share_right": 1.0,
+        "interval": [
+         0.9852156082782743,
+         1.0
+        ],
+        "epsilon_shown": 29.660022198963574,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        }
+       }
+      },
+      "within_receipts": true
+     },
+     "removal": {
+      "devices": 384,
+      "people_in_the_average": 384,
+      "stated_power": 0.999999963574043,
+      "held": {
+       "mean_z": 11.365612774618773,
+       "found": 1.0
+      },
+      "removed": {
+       "mean_z": 0.1121432958047525,
+       "found": 0.0078125
+      },
+      "removed_later_rounds": {
+       "mean_z": -0.03924792994434773,
+       "found": 0.005208333333333333
+      }
+     },
+     "removal_p05": {
+      "before": {
+       "uploads": 3,
+       "z": 5.72872350208932,
+       "p": 5.059458477973638e-09,
+       "found": true,
+       "z_later": -3.5468225225371834,
+       "p_later": 0.0003899071613279659
+      },
+      "after": {
+       "uploads": 3,
+       "z": -2.1840721380654013,
+       "p": 0.9855215261736207,
+       "found": false,
+       "z_later": -3.5357122487337502,
+       "p_later": 0.0004066774062623691
+      },
+      "stated_power": 0.9999999921566595
+     }
+    },
+    {
+     "checks_passed": true,
+     "seconds": 252.25899720191956,
+     "auroc_noise": 0.6904383641409578,
+     "auroc_no_noise": 0.7579555764423985,
+     "accuracy_noise": 0.5454970541475732,
+     "accuracy_no_noise": 0.7010193584588048,
+     "run": "20261202-165929-fedavg-n256-h1024",
+     "attacks": {
+      "with_noise": {
+       "noise": "device",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 103,
+        "share_right": 0.8046875,
+        "interval": [
+         0.7275577251368665,
+         0.8640613086127239
+        ],
+        "epsilon_shown": 5.909563130127192
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 61,
+        "share_right": 0.4765625,
+        "interval": [
+         0.3919872293426451,
+         0.5625036142150788
+        ],
+        "epsilon_shown": 0.0
+       },
+       "own_record": {
+        "people": 256,
+        "right": 170,
+        "share_right": 0.6640625,
+        "interval": [
+         0.6041561810850576,
+         0.7191176903812512
+        ],
+        "epsilon_shown": 2.3515606475340163,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        },
+        "mu_between_the_two_records": {
+         "median": 1.0450830427800937,
+         "p05": 0.6127937882740544,
+         "p95": 1.375668490817444
+        },
+        "share_right_expected": 0.6968878008979964
+       }
+      },
+      "without_noise": {
+       "noise": "none",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 128,
+        "share_right": 1.0,
+        "interval": [
+         0.9708620041018919,
+         0.9999999999999999
+        ],
+        "epsilon_shown": 25.03277798308567
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 115,
+        "share_right": 0.8984375,
+        "interval": [
+         0.8339737340702361,
+         0.9396819254484591
+        ],
+        "epsilon_shown": 10.234615939432377
+       },
+       "own_record": {
+        "people": 256,
+        "right": 256,
+        "share_right": 1.0,
+        "interval": [
+         0.9852156082782743,
+         1.0
+        ],
+        "epsilon_shown": 29.660022198963574,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        }
+       }
+      },
+      "within_receipts": true
+     },
+     "removal": {
+      "devices": 384,
+      "people_in_the_average": 384,
+      "stated_power": 0.999999963574043,
+      "held": {
+       "mean_z": 11.415533619581602,
+       "found": 1.0
+      },
+      "removed": {
+       "mean_z": 0.20938804884224407,
+       "found": 0.020833333333333332
+      },
+      "removed_later_rounds": {
+       "mean_z": 0.024614515690002763,
+       "found": 0.005208333333333333
+      }
+     },
+     "removal_p05": {
+      "before": {
+       "uploads": 3,
+       "z": 8.704245770030917,
+       "p": 1.598467989429797e-18,
+       "found": true,
+       "z_later": -0.24997809711228294,
+       "p_later": 0.8026042869772182
+      },
+      "after": {
+       "uploads": 3,
+       "z": 0.6758588572770461,
+       "p": 0.24956513080066206,
+       "found": false,
+       "z_later": -0.22839517469242962,
+       "p_later": 0.8193390403692756
+      },
+      "stated_power": 0.9999999921566595
+     }
+    },
+    {
+     "checks_passed": true,
+     "seconds": 251.0940806865692,
+     "auroc_noise": 0.728036088328555,
+     "auroc_no_noise": 0.7580089307432335,
+     "accuracy_noise": 0.6732441784344898,
+     "accuracy_no_noise": 0.7007388010848219,
+     "run": "20261202-170341-fedavg-n256-h1024",
+     "attacks": {
+      "with_noise": {
+       "noise": "device",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 105,
+        "share_right": 0.8203125,
+        "interval": [
+         0.7447821997086049,
+         0.8771762716691697
+        ],
+        "epsilon_shown": 6.494699386597216
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 77,
+        "share_right": 0.6015625,
+        "interval": [
+         0.5149808076118778,
+         0.682225536971319
+        ],
+        "epsilon_shown": 0.5123899403889729
+       },
+       "own_record": {
+        "people": 256,
+        "right": 173,
+        "share_right": 0.67578125,
+        "interval": [
+         0.616208505855576,
+         0.7301563564297548
+        ],
+        "epsilon_shown": 2.642024223176308,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        },
+        "mu_between_the_two_records": {
+         "median": 1.0328768111430568,
+         "p05": 0.5995184954279003,
+         "p95": 1.3614847524375655
+        },
+        "share_right_expected": 0.6935776736306464
+       }
+      },
+      "without_noise": {
+       "noise": "none",
+       "receipts": {
+        "mu": 1.632993161855452,
+        "epsilon": 7.80888272621333,
+        "share_right_at_most": 0.7928919108787373
+       },
+       "coordinator_view": {
+        "canaries": 128,
+        "right": 128,
+        "share_right": 1.0,
+        "interval": [
+         0.9708620041018919,
+         0.9999999999999999
+        ],
+        "epsilon_shown": 25.03277798308567
+       },
+       "released_model": {
+        "canaries": 128,
+        "right": 113,
+        "share_right": 0.8828125,
+        "interval": [
+         0.8156324042590186,
+         0.9276838176314923
+        ],
+        "epsilon_shown": 9.338802300797852
+       },
+       "own_record": {
+        "people": 256,
+        "right": 256,
+        "share_right": 1.0,
+        "interval": [
+         0.9852156082782743,
+         1.0
+        ],
+        "epsilon_shown": 29.660022198963574,
+        "receipts": {
+         "mu": 1.632993161855452,
+         "epsilon": 7.80888272621333,
+         "share_right_at_most": 0.7928919108787373
+        }
+       }
+      },
+      "within_receipts": true
+     },
+     "removal": {
+      "devices": 384,
+      "people_in_the_average": 384,
+      "stated_power": 0.999999963574043,
+      "held": {
+       "mean_z": 11.4091467452551,
+       "found": 1.0
+      },
+      "removed": {
+       "mean_z": 0.2009357026008308,
+       "found": 0.03125
+      },
+      "removed_later_rounds": {
+       "mean_z": -0.09366563672255733,
+       "found": 0.005208333333333333
+      }
+     },
+     "removal_p05": {
+      "before": {
+       "uploads": 3,
+       "z": 9.812375585670074,
+       "p": 4.979789404109354e-23,
+       "found": true,
+       "z_later": -1.3541150565225684,
+       "p_later": 0.17569967333018643
+      },
+      "after": {
+       "uploads": 3,
+       "z": 1.9097002414800688,
+       "p": 0.028085909938270034,
+       "found": false,
+       "z_later": -1.3574622361197037,
+       "p_later": 0.17463438479044113
+      },
+      "stated_power": 0.9999999921566595
+     }
+    }
+   ]
+  }
+ }
+}

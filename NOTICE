@@ -1,0 +1,44 @@
+twin-privacy-receipts — third-party notices
+======================================
+
+The project's own code is MIT licensed (see LICENSE). The data tables are CC0-1.0
+(see data/README.md). Licence tags for every file are declared in the files themselves
+(SPDX headers) or in REUSE.toml.
+
+
+1. Dependencies with non-permissive licences
+--------------------------------------------
+
+deap (LGPL-3.0)
+    Imported, not modified and not statically linked, by the FedGP engine. LGPL's copyleft
+    applies to DEAP's own files and does not constrain this project's licence.
+
+All other dependencies (Flower, PyTorch, NumPy, SciPy, scikit-learn, Ray and their
+dependencies) are under permissive licences (Apache-2.0, BSD or MIT). They are pinned in
+uv.lock. On Linux, PyTorch comes from its CPU-only index, so no NVIDIA CUDA wheels are
+installed.
+
+
+2. Data generator
+-----------------
+
+Synthea v4.0.0 (Apache-2.0), The MITRE Corporation, https://github.com/synthetichealth/synthea.
+The jar is downloaded and checked against its SHA-256 by scripts/make_cohort.sh. It is not
+redistributed here.
+
+
+3. The pilot (pilot/, not part of the demo)
+-------------------------------------------
+
+Qwen3-0.6B (Apache-2.0), Alibaba Cloud, https://huggingface.co/Qwen/Qwen3-0.6B.
+    Downloaded by pilot/adapter_pilot.py when it runs. Neither the model nor an adapter trained
+    on it is redistributed here.
+
+Hugging Face Transformers (Apache-2.0).
+    A dependency of pilot/adapter_pilot.py only, declared in that script.
+
+TwinLLM (Apache-2.0 for its own work), Open Science Stiftung,
+https://github.com/Opening-Science/twin-llm.
+    pilot/make_conversations.sh runs its training-data pipeline, unmodified, at a pinned commit.
+    Neither its code nor the conversations it generates are redistributed here;
+    pilot/PROVENANCE.md records what the repository says about their licence.

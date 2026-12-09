@@ -1,0 +1,78 @@
+Before joining (what each person's device shows)
+  protects  : everything this device uploads, i.e. what training learns from all of this person's records
+  against   : the coordinator and anyone who receives the trained model
+  how       : each update is clipped to norm 0.5 and gets Gaussian noise of std 1.5, from a secret kept on the device
+  meaning   : for any two versions of this person's data, the chance of anything the coordinator or a model user sees changes by at most e^epsilon, plus 1e-05
+              e.g. after all 6 uploads, anyone guessing one yes/no secret about this person from everything this device sent is right at most 79% of the time (50% is chance)
+  relies on : only that this device runs the published client; the noise is added here, so the guarantee does not depend on the coordinator or the other participants
+  not hidden: whether, when and how often the person took part
+  can check : whether a published model still holds this device's uploads, for instance after a withdrawal, with the noise only this device can regenerate
+              with 2,050 numbers per update and 384 devices, it finds all 6 uploads more than 99% of the time, at 1% false alarms
+  over time : the device adds every upload to its ledger (one upload costs epsilon 2.75 alone) and stops before the person's lifetime cap
+
+  people                        cap eps eps if all 6 sent  uploads within cap  already spent
+  p01-p02, p04-p256 (255)          8.00              7.81            6 of 6           0.00
+  p03                              5.00              7.81            2 of 6           0.00
+  plus 128 canary people (p257-p384), planted by an auditor: each hides one random yes/no secret in its updates, with the default cap
+
+Federated training: 256 people and 128 canaries (one person per client, non-IID: label mix from a Dirichlet with alpha 0.5), 6 rounds, fedavg, MLP with 256 hidden units (2,050 numbers per update), Flower simulation
+  Round 1  coordinator received 384/384 updates
+  Round 2  coordinator received 384/384 updates
+  [device p03] next upload would bring epsilon to 5.17 > cap 5.00; not sent
+  Round 3  coordinator received 383/384 updates; nothing from p03
+  [device p03] next upload would bring epsilon to 5.17 > cap 5.00; not sent
+  [device p05] consent withdrawn by the person; nothing more will be sent
+  Round 4  coordinator received 382/384 updates; nothing from p03, p05
+  [device p03] next upload would bring epsilon to 5.17 > cap 5.00; not sent
+  Round 5  coordinator received 382/384 updates; nothing from p03, p05
+  [device p03] next upload would bring epsilon to 5.17 > cap 5.00; not sent
+  Round 6  coordinator received 382/384 updates; nothing from p03, p05
+  Trained model on held-out people: AUROC 0.716, accuracy 0.576
+  (the same run without noise, for the usefulness comparison ...)
+
+Verification (standard library only, reading files)
+  ok   the run completed all 6 rounds
+  ok   384/384 ledger hash chains intact
+  ok   every anchor the coordinator kept is still in the device's ledger
+  ok   every update the coordinator received matches a release the device recorded first
+  ok   every receipt states where the noise was added and what the guarantee relies on
+  ok   epsilon recomputed from each receipt's noise and clipping never exceeds any cap and matches every ledger
+  ok   coordinator received 0 updates from p03 after their cap (rounds 3-6)
+  ok   coordinator received 0 updates from p05 after withdrawing consent (rounds 4-6)
+
+Per-person ledgers (read from each device), canaries left out
+  people                        cap eps  uploads  received  eps spent  stopped
+  p01-p02, p04, p06-p256 (254)     8.00        6         6       7.81  -
+  p03                              5.00        2         2       4.09  from round 3 (cap)
+  p05                              8.00        3         3       5.17  from round 4 (withdrawn)
+
+Usefulness on held-out synthetic people
+  AUROC     without noise 0.762   with noise 0.716   (0.5 = chance)
+  accuracy  without noise 0.699   with noise 0.576   (always guessing the majority class: 0.537)
+
+Attacks on 128 canary people (each hides one random yes/no secret in its updates)
+  the attacker sees                    guessed right (95% CI) epsilon the attack shows
+  every update a canary sent             78% (70%-84%)      at least 5.10
+  the released model                     62% (53%-70%)      at least 0.83
+  without noise: every update           100% (97%-100%)      at least 25.03
+  without noise: the released model      77% (69%-84%)      at least 4.84
+
+Attacks on 256 real people's records (the attacker holds the person's record and a stranger's,
+and guesses which of the two the device holds)
+  the attacker sees                    guessed right (95% CI) epsilon the attack shows
+  every update the person sent           66% (60%-72%)      at least 2.26
+  without noise: every update           100% (99%-100%)      at least 29.66
+  the two records' updates are mu 1.01 apart (median; 0.55-1.40 for 9 people in 10), of the 1.63 the receipts allow
+  the receipts say epsilon 7.81: no attack can be right more than 79% of the time (50% is chance)
+  ok   the attacks stay within the receipts (tested at 99.9%)
+
+Removal on withdrawal (checked by each person's own device, with the noise only it can regenerate)
+  p05 withdrew and asks to be removed: the coordinator computes all 6 rounds again without p05's 3 uploads
+  p05's device, on the models published before:  z =  4.93, p = 4.2e-07   finds my uploads   (with 3 uploads and this model size it finds them 95% of the time)
+  p05's device, on the models published after:   z =  0.99, p = 0.16   finds nothing; in what later rounds kept, z = -0.12, p = 0.91
+  ok   after the removal, p05's own test finds no trace (tested at 99.9%)
+  usefulness of the model after the removal: AUROC 0.715 (before: 0.716)
+  the same test by every device (384), each on its own uploads, at 1% false alarms:
+    the published models, which hold its uploads     99.7% find them (stated before joining: more than 99%)
+    the models computed again without its uploads     0.5% find them (1% if nothing is left)
+    the same models, in what later rounds kept        1.0% find something (1% if nothing is left)

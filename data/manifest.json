@@ -1,0 +1,53 @@
+{
+  "generator": {
+    "synthea_version": "v4.0.0",
+    "jar": "synthea-with-dependencies.jar",
+    "jar_sha256": "ed43c20ad40ba5c3bc724503a5af032715fe3c491620b766148e7c2361e6ecc1",
+    "reference_date": "20260101",
+    "end_date": "20260101",
+    "state": "Massachusetts",
+    "age_filter": "30-80",
+    "properties_sha256": "5dcbee3e8902f46b3dd957ab5ba2e6eae011bb36634327c35a88c36f4989bd72"
+  },
+  "extractor_sha256": "6d393c1a1f6bb64a74d7366667b17120b5d6c306d66e18d8ba85b3a55504dd57",
+  "features": [
+    "age",
+    "male",
+    "bmi",
+    "sbp",
+    "dbp"
+  ],
+  "label": "active prediabetes (SNOMED 714628002) or type 2 diabetes (44054006) on the visit date",
+  "cohorts": {
+    "participants": {
+      "seed": 3101,
+      "clinician_seed": 4101,
+      "population": 800,
+      "people": 933,
+      "rows": 31420,
+      "positive_rate": 0.5321,
+      "file": "participants.csv",
+      "sha256": "b6d91690cf2d3a552d53004b9ec5daac98f27aa4f542322a4ec900d4ab803238"
+    },
+    "validation": {
+      "seed": 3201,
+      "clinician_seed": 4201,
+      "population": 300,
+      "people": 359,
+      "rows": 12056,
+      "positive_rate": 0.5403,
+      "file": "validation.csv",
+      "sha256": "daa338a0510e1971a0cfca13bbe857dba6fb967a2741e2fb6144ad1a0d60beae"
+    },
+    "test": {
+      "seed": 3301,
+      "clinician_seed": 4301,
+      "population": 300,
+      "people": 340,
+      "rows": 10693,
+      "positive_rate": 0.5365,
+      "file": "test.csv",
+      "sha256": "0a08d7ceaac7affa4eba17630c7251012ada6aeb2772a25051a00d470d52e57e"
+    }
+  }
+}

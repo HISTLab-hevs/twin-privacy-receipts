@@ -1,0 +1,88 @@
+# SPDX-License-Identifier: MIT
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "twin-privacy-receipts"
+version = "0.1.0"
+description = "Privacy Receipts: per-person, cumulative and verifiable differential privacy for federated learning clients (Flower demo)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "flwr[simulation]>=1.43.0,<1.44.0",
+    "torch==2.14.1",
+    "numpy==2.5.4",
+    "scikit-learn==1.9.1",
+    "deap==1.4.4",
+    "scipy==1.18.1",
+]
+
+[project.scripts]
+twin-privacy-receipts = "twin_privacy_receipts.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest==8.4.2",
+    "dp-accounting==0.6.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["twin_privacy_receipts"]
+
+# CPU-only PyTorch on Linux (the default PyPI wheel pulls ~2.5 GB of CUDA libraries).
+# macOS uses the regular PyPI wheel.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv]
+environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "sys_platform == 'linux'",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: starts a Flower simulation (about a minute)"]
+
+# ---------------------------------------------------------------------------
+# Flower app
+# ---------------------------------------------------------------------------
+[tool.flwr.app]
+publisher = "histlab-hevs"
+fab-format-version = 1
+flwr-version-target = "1.43.0"
+
+[tool.flwr.app.components]
+serverapp = "twin_privacy_receipts.server_app:app"
+clientapp = "twin_privacy_receipts.client_app:app"
+
+[tool.flwr.app.config]
+# Public session parameters announced by the coordinator. People's caps, consent and the
+# choice to add noise live on their devices (see scenario.toml and twin_privacy_receipts/device.py).
+num-server-rounds = 6
+num-participants = 256       # must equal the number of simulated SuperNodes
+strategy = "fedavg"          # fedavg | fedgp
+task = "diabetes_mlp"         # module in twin_privacy_receipts/tasks/
+fedgp-preset = "demo"        # demo (smaller search, CPU-friendly) | full (FedGP's standard search)
+clip-norm = 0.5              # C: L2 bound on each update (typical local update norm is 0.4-0.7)
+noise-multiplier = 3.0       # z: noise std = z * C, so one upload is mu = 2/z Gaussian-DP
+hidden-units = 256           # MLP size: an update has 8 * hidden-units + 2 numbers (2,050)
+local-epochs = 5
+learning-rate = 0.1
+server-learning-rate = 1.0
+seed = 2026                  # choice of people, model initialisation, data shuffling; the noise is never seeded from here
+noise-label = "local"        # label written into results only
+num-canaries = 0             # canary people planted by an auditor among num-participants (set by the demo)
+save-view = false            # keep every update the coordinator received and every round's model (set by the demo)
+# Filled in by "twin-privacy-receipts demo" (the app is packaged, so paths must be absolute).
+run-label = ""
+data-dir = ""
+state-dir = ""
+run-dir = ""
